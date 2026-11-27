@@ -1,6 +1,12 @@
-from fastapi import FastAPI, HTTPException
+import os
+import shutil
+import uuid
+
+from fastapi import FastAPI, HTTPException, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr
+
+from services.ai_stub import classify, estimate_severity, get_advice, text_to_urdu_audio
 
 # Create the API application
 app = FastAPI(
@@ -40,6 +46,12 @@ DEMO_USER = {
     "name": "Demo Farmer"
 }
 
+UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "uploads")
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+ALLOWED_CROPS = {"wheat", "sugarcane"}
+ALLOWED_TYPES = {"image/jpeg", "image/png"}
+
 
 # ---------- Routes ----------
 
@@ -63,3 +75,38 @@ def login(data: LoginRequest):
         message="Login successful (demo account).",
         user_name=DEMO_USER["name"]
     )
+
+
+@app.post("/api/diagnose")
+async def diagnose(crop: str = Form(...), image: UploadFile = File(...)):
+    """Receive a leaf photo and return the (demo) diagnosis."""
+    crop = crop.lower()
+    if crop not in ALLOWED_CROPS:
+        raise HTTPException(status_code=400, detail="Crop sirf wheat ya sugarcane ho sakti hai.")
+
+    if image.content_type not in ALLOWED_TYPES:
+        raise HTTPException(status_code=400, detail="Sirf JPG ya PNG file allowed hai.")
+
+    # Save the uploaded file with a unique name
+    ext = ".jpg" if image.content_type == "image/jpeg" else ".png"
+    path = os.path.join(UPLOAD_DIR, uuid.uuid4().hex + ext)
+    with open(path, "wb") as f:
+        shutil.copyfileobj(image.file, f)
+
+    # Call the team's functions (currently stubs)
+    disease, confidence = classify(path)
+    percent, level = estimate_severity(path)
+    advice = get_advice(crop, disease, level)
+    audio = text_to_urdu_audio(advice)
+
+    return {
+        "is_demo": True,
+        "crop": crop,
+        "disease": disease,
+        "confidence": round(confidence * 100, 1),
+        "affected_area": percent,
+        "severity": level,
+        "low_confidence": confidence < 0.70,
+        "advice": advice,
+        "audio_file": audio,
+    }
