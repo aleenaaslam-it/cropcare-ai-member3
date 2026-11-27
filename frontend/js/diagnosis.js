@@ -6,15 +6,14 @@
    4. Show preview; change or remove the image
    5. Open the camera and take a photo
    6. Enable the Analyze button only when crop and image are ready
-   7. Analyze: loading state and honest "not connected" message
-
-   NOTE: No fake AI result is shown here.
+   7. Send the photo to the backend and open the result page
    ========================================================= */
 
 (function () {
   'use strict';
 
   // ---------- Settings ----------
+  const API_BASE_URL = 'http://127.0.0.1:8000';
   const MAX_FILE_SIZE_MB = 5;
   const ALLOWED_TYPES = ['image/jpeg', 'image/png'];
 
@@ -196,7 +195,6 @@
   async function openCamera() {
     clearError(fileError);
 
-    // Browsers only allow camera on https or localhost (Live Server is fine)
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       showError(fileError, 'Your browser does not support camera access. Please choose an image instead.');
       return;
@@ -221,7 +219,6 @@
     }
     cameraVideo.srcObject = null;
     cameraBox.hidden = true;
-    // Show upload zone again only if no image is chosen yet
     uploadZone.hidden = !!selectedImage;
   }
 
@@ -243,7 +240,6 @@
         showError(fileError, 'Photo could not be captured. Please try again.');
         return;
       }
-      // Turn the blob into a File so it works like an uploaded file
       const file = new File([blob], 'leaf-photo.jpg', { type: 'image/jpeg' });
       closeCamera();
       setImage(file);
@@ -254,13 +250,35 @@
   captureBtn.addEventListener('click', capturePhoto);
   closeCameraBtn.addEventListener('click', closeCamera);
 
-
-  // ---------- 8. Analyze (demo, no fake result) ----------
-  analyzeBtn.addEventListener('click', function () {
+  // ---------- Small copy of the photo (for the result page) ----------
+  // Resizes the photo so it fits in sessionStorage (about 5 MB limit).
+  function makeSmallImageDataUrl(file) {
+    return new Promise(function (resolve) {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = function () {
+        const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        resolve('');
+      };
+      img.src = url;
+    });
+  }
+  // ---------- 8. Analyze: send the photo to the backend ----------
+  analyzeBtn.addEventListener('click', async function () {
     clearMessage();
 
-    // Final checks before "analyzing"
-    if (!getSelectedCrop()) {
+    const crop = getSelectedCrop();
+
+    if (!crop) {
       showError(cropError, 'Please select a crop first.');
       document.querySelector('input[name="crop"]').focus();
       return;
@@ -276,15 +294,40 @@
     analyzeBtn.disabled = true;
     btnText.textContent = 'Analyzing...';
 
-    // Simulated delay. Real request to FastAPI will replace this later.
-    setTimeout(function () {
+    try {
+      // Same fields the backend expects: "crop" and "image"
+      const formData = new FormData();
+      formData.append('crop', crop);
+      formData.append('image', selectedImage, selectedImage.name || 'leaf-photo.jpg');
+
+      const response = await fetch(API_BASE_URL + '/api/diagnose', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(function () { return {}; });
+        throw new Error(errorData.detail || 'Analysis failed. Please try again.');
+      }
+
+      const result = await response.json();
+
+      // Save the result so the result page can show it
+       result.imageData = await makeSmallImageDataUrl(selectedImage);
+       result.imageData = await makeSmallImageDataUrl(selectedImage);
+      result.imageData = await makeSmallImageDataUrl(selectedImage);
+      sessionStorage.setItem('cropcareResult', JSON.stringify(result));
+
+      // Go to the result page
+      window.location.href = 'result.html';
+
+    } catch (error) {
+      showMessage('error', 'Could not get the analysis. Make sure the backend is running. ' + error.message);
+    } finally {
       analyzeBtn.classList.remove('is-loading');
       analyzeBtn.disabled = false;
       btnText.textContent = 'Analyze Image';
-
-      showMessage('info',
-        'Photo is ready. The AI analysis is not connected yet. Results will appear after the backend is integrated.');
-    }, 1500);
+    }
   });
 
 
