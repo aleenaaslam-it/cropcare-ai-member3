@@ -1,0 +1,212 @@
+/* =========================================================
+   CropCare AI – Advisory page styles
+   Uses variables from style.css and layout from dashboard.css,
+   plus card styles from result.css.
+   Sections:
+   1. Advisory sections and lists
+   2. Pending (not verified) text
+   3. Urdu text box
+   4. Audio player
+   5. Actions and print
+   6. Responsive
+   ========================================================= */
+
+
+/* ---------- 1. Sections and lists ---------- */
+.advisory-section {
+  margin-bottom: var(--space-3);
+}
+
+.advisory-section .card-title i {
+  color: var(--green-500);
+  margin-right: 6px;
+}
+
+.advisory-list {
+  display: grid;
+  gap: 8px;
+  padding-left: 0;
+}
+
+.advisory-list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--text);
+}
+
+/* Custom bullet point */
+.advisory-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.65em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green-500);
+}
+
+/* Pending items do not get a bullet */
+.advisory-list li.pending-text::before {
+  display: none;
+  padding-left: 0;
+}
+
+.advisory-list li.pending-text {
+  padding-left: 0;
+}
+
+
+/* ---------- 2. Pending (not verified) text ---------- */
+.pending-text {
+  color: #6B7280;
+  font-style: italic;
+  background: #F9FAFB;
+  border: 1px dashed #D1D5DB;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+
+/* ---------- 3. Urdu text box ---------- */
+.urdu-text {
+  min-height: 120px;
+  padding: var(--space-2);
+  margin-bottom: var(--space-2);
+  background: var(--cream-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", serif;
+  font-size: 1.2rem;
+  line-height: 2.1;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+}
+
+.urdu-text .pending-text {
+  margin: 0;
+  width: 100%;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+
+/* ---------- 4. Audio player ---------- */
+.audio-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background: var(--green-900);
+  color: var(--white);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.audio-btn:hover {
+  background: var(--green-500);
+}
+
+.audio-btn:active {
+  transform: scale(0.95);
+}
+
+.audio-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.audio-status {
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 600px) {
+  .audio-status {
+    flex-basis: auto;
+    margin-top: 0;
+    margin-left: 6px;
+  }
+}
+
+
+/* ---------- 5. Actions and print ---------- */
+.advisory-actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.advisory-actions .btn {
+  width: 100%;
+}
+
+/* When printing, hide the navigation and buttons */
+@media print {
+  .sidebar,
+  .sidebar-overlay,
+  .dash-topbar,
+  .advisory-actions,
+  .audio-player,
+  .demo-banner,
+  .skip-link {
+    display: none !important;
+  }
+
+  .dash-page,
+  .dash-main,
+  .dash-content {
+    background: var(--white);
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .result-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+
+/* ---------- 6. Responsive ---------- */
+@media (min-width: 600px) {
+  .advisory-section {
+    padding: var(--space-4);
+  }
+
+  .advisory-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .advisory-section {
+    max-width: 880px;
+  }
+
+  .urdu-text {
+    font-size: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-btn {
+    transition: none;
+  }
+}

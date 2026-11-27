@@ -1,0 +1,624 @@
+/* =========================================================
+   CropCare AI – Global Stylesheet
+   Sections:
+   1. Design tokens
+   2. Base / reset
+   3. Accessibility helpers
+   4. Layout helpers (container, grid, section)
+   5. Navbar
+   6. Buttons
+   7. Hero
+   8. Cards & components
+   9. About
+   10. Footer
+   11. Responsive (media queries)
+   12. Motion preferences
+   ========================================================= */
+
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Colours */
+  --green-900: #1B4332;   /* dark green: headings, hero, footer */
+  --green-600: #2D6A4F;   /* hover states */
+  --green-500: #40916C;   /* fresh green: buttons, icons, accents */
+  --green-100: #D8F3DC;   /* light green: tags, badges */
+  --cream-50:  #FFF8E7;   /* section backgrounds */
+  --white:     #FFFFFF;
+  --text:      #1F2937;
+  --text-muted:#4B5563;
+  --border:    #E5E7EB;
+
+  /* Effects */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Spacing scale (8px grid) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 56px;
+
+  /* Layout */
+  --navbar-height: 72px;
+  --container-width: 1160px;
+}
+
+
+/* ---------- 2. Base / reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + 12px); /* anchor links not hidden under navbar */
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;               /* prevents sideways scrolling on mobile */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  color: var(--green-900);
+}
+
+
+/* ---------- 3. Accessibility helpers ---------- */
+
+/* Visible focus ring for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--green-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* "Skip to content" link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-2);
+  background: var(--green-900);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+
+/* ---------- 4. Layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+.section {
+  padding-block: var(--space-5);
+}
+
+.section-cream {
+  background: var(--cream-50);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  margin-bottom: var(--space-1);
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* Grids: one column on mobile, more columns on bigger screens (see section 11) */
+.grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+
+/* ---------- 5. Navbar ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar {
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-logo {
+  height: 52px;
+  width: auto;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1.25rem;
+  color: var(--green-900);
+  cursor: pointer;
+}
+
+/* Mobile: menu is hidden until opened */
+.nav-links {
+  display: none;
+  position: absolute;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-2);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-links.open {
+  display: flex;
+}
+
+.nav-link {
+  display: block;
+  padding: 12px var(--space-2);
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--green-500);
+  background: var(--green-100);
+}
+
+.nav-cta {
+  margin-top: var(--space-1);
+}
+
+.nav-cta .btn {
+  width: 100%;
+}
+
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;                 /* touch-friendly */
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-large {
+  padding: 14px 30px;
+  font-size: 1.05rem;
+}
+
+.btn-primary {
+  background: var(--green-500);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--green-600);
+}
+
+.btn-outline {
+  border-color: var(--green-500);
+  color: var(--green-500);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--green-500);
+  color: var(--white);
+}
+
+.btn-light {
+  background: var(--white);
+  color: var(--green-900);
+}
+
+.btn-light:hover {
+  background: var(--green-100);
+}
+
+
+/* ---------- 7. Hero ---------- */
+.hero {
+  position: relative;
+  padding-block: var(--space-5);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(216, 243, 220, 0.18), transparent 40%),
+    linear-gradient(135deg, var(--green-900) 0%, var(--green-500) 100%);
+  color: var(--white);
+  text-align: center;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: var(--space-2);
+}
+
+.hero-content {
+  max-width: 780px;
+}
+
+.hero-text {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  opacity: 0.95;
+  margin-bottom: var(--space-4);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+
+/* ---------- 8. Cards & components ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-1);
+}
+
+.card p {
+  color: var(--text-muted);
+}
+
+/* Crop cards */
+.crop-card {
+  text-align: center;
+}
+
+.crop-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-size: 2rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: var(--space-2);
+}
+
+.tag-list li {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--cream-50);
+  border: 1px solid var(--border);
+  color: var(--green-900);
+  font-size: 0.9rem;
+}
+
+/* Step cards */
+.step-card {
+  text-align: center;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--green-900);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Feature cards */
+.feature-card .feature-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-size: 1.4rem;
+}
+
+
+/* ---------- 9. About ---------- */
+.about {
+  max-width: 800px;
+  text-align: center;
+}
+
+.about p {
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: var(--space-2);
+  background: var(--white);
+  border-left: 4px solid var(--green-500);
+  border-radius: 8px;
+  color: var(--text) !important;
+}
+
+.notice i {
+  color: var(--green-500);
+  font-size: 1.1rem;
+  margin-top: 4px;
+}
+
+
+/* ---------- 10. Footer ---------- */
+.site-footer {
+  background: var(--green-900);
+  color: var(--white);
+  padding-top: var(--space-5);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.footer-brand p {
+  margin-top: var(--space-2);
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+/* White backing so the coloured logo is readable on dark green */
+.footer-logo-wrap {
+  display: inline-block;
+  padding: 10px 14px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+}
+
+.footer-logo-wrap img {
+  height: 48px;
+  width: auto;
+}
+
+.footer-heading {
+  color: var(--white);
+  font-size: 1rem;
+  margin-bottom: var(--space-2);
+}
+
+.site-footer ul li {
+  margin-bottom: 8px;
+}
+
+.site-footer ul a,
+.site-footer p {
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.site-footer ul a:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+.copyright {
+  padding-block: var(--space-2);
+  text-align: center;
+  font-size: 0.875rem;
+  opacity: 0.8;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* ---------- 11. Responsive (media queries) ---------- */
+
+/* Small tablets: 600px and up */
+@media (min-width: 600px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-buttons .btn {
+    width: auto;
+  }
+}
+
+/* Laptops and desktops: 900px and up */
+@media (min-width: 900px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+  }
+
+  /* Show horizontal navbar and hide hamburger */
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .nav-link {
+    padding: 8px 4px;
+    background: none;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: none;
+  }
+
+  .nav-cta {
+    margin: 0;
+  }
+
+  .nav-cta .btn {
+    width: auto;
+    padding: 8px 22px;
+    min-height: 40px;
+  }
+
+  .section {
+    padding-block: 72px;
+  }
+}
+
+
+/* ---------- 12. Motion preferences ---------- */
+/* Users who turned off animations on their device get none from this site */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

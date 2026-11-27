@@ -1,0 +1,221 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | CropCare AI</title>
+  <meta name="description" content="CropCare AI admin panel for knowledge documents, disease information, brand lookup and feedback.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1B4332">
+
+  <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/diagnosis.css">
+  <link rel="stylesheet" href="css/result.css">
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="dash-page">
+
+  <a href="#admin-main" class="skip-link">Skip to admin content</a>
+
+  <div class="dash-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+      <a href="index.html" class="sidebar-brand" aria-label="CropCare AI home">
+        <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo" class="sidebar-logo">
+      </a>
+
+      <p class="sidebar-role">Admin Panel</p>
+
+      <nav>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="#overview" class="sidebar-link is-active" aria-current="true">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Overview
+            </a>
+          </li>
+          <li>
+            <a href="#documents" class="sidebar-link">
+              <i class="fa-solid fa-book" aria-hidden="true"></i> Knowledge documents
+            </a>
+          </li>
+          <li>
+            <a href="#diseases" class="sidebar-link">
+              <i class="fa-solid fa-virus" aria-hidden="true"></i> Disease information
+            </a>
+          </li>
+          <li>
+            <a href="#brands" class="sidebar-link">
+              <i class="fa-solid fa-tags" aria-hidden="true"></i> Brand lookup
+            </a>
+          </li>
+          <li>
+            <a href="#feedback" class="sidebar-link">
+              <i class="fa-solid fa-comments" aria-hidden="true"></i> User feedback
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Back to app
+        </a>
+        <a href="login.html" class="sidebar-link">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ================= MAIN AREA ================= -->
+    <div class="dash-main">
+
+      <header class="dash-topbar">
+        <button type="button" class="icon-btn" id="sidebarToggle"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <p class="topbar-title">Admin Dashboard</p>
+        <span class="admin-tag">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Admin only
+        </span>
+      </header>
+
+      <main id="admin-main" class="dash-content">
+
+        <!-- Demo banner -->
+        <div class="demo-banner" role="note">
+          <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          <span>
+            <strong>Demo data.</strong> All numbers and records on this page are sample values.
+            Access control and real data will be added after the backend is connected.
+          </span>
+        </div>
+
+        <header class="diag-header">
+          <h1>Admin overview</h1>
+          <p>Manage the knowledge base, disease information, verified brand names and user feedback.</p>
+        </header>
+
+        <!-- ============ OVERVIEW STATS ============ -->
+        <section id="overview" class="admin-section" aria-labelledby="overviewTitle">
+          <h2 id="overviewTitle" class="dash-section-title">System overview</h2>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <i class="fa-solid fa-users" aria-hidden="true"></i>
+              <p class="stat-value" data-stat="users">--</p>
+              <p class="stat-label">Registered users</p>
+            </article>
+
+            <article class="stat-card">
+              <i class="fa-solid fa-file-medical" aria-hidden="true"></i>
+              <p class="stat-value" data-stat="reports">--</p>
+              <p class="stat-label">Diagnosis reports</p>
+            </article>
+
+            <article class="stat-card">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              <p class="stat-value" data-stat="documents">--</p>
+              <p class="stat-label">Knowledge documents</p>
+            </article>
+
+            <article class="stat-card">
+              <i class="fa-solid fa-tags" aria-hidden="true"></i>
+              <p class="stat-value" data-stat="brands">--</p>
+              <p class="stat-label">Brand entries</p>
+            </article>
+
+            <article class="stat-card">
+              <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+              <p class="stat-value" data-stat="feedback">--</p>
+              <p class="stat-label">Feedback items</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ KNOWLEDGE DOCUMENTS ============ -->
+        <section id="documents" class="admin-section" aria-labelledby="docsTitle">
+          <div class="dash-section-head">
+            <h2 id="docsTitle" class="dash-section-title">Knowledge documents</h2>
+            <button type="button" class="btn btn-primary btn-small" disabled>
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add document
+            </button>
+          </div>
+          <p class="admin-note">Upload is enabled after the backend and vector database are connected.</p>
+
+          <div class="table-wrap" role="region" aria-label="Knowledge documents table" tabindex="0">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Document</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Crop</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="documentsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ DISEASE INFORMATION ============ -->
+        <section id="diseases" class="admin-section" aria-labelledby="diseasesTitle">
+          <h2 id="diseasesTitle" class="dash-section-title">Disease information</h2>
+          <p class="admin-note">These are the 9 disease classes from the approved proposal. Descriptions are added after verification.</p>
+
+          <div class="table-wrap" role="region" aria-label="Disease classes table" tabindex="0">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Crop</th>
+                  <th scope="col">Disease class</th>
+                  <th scope="col">Info status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="diseasesBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ BRAND LOOKUP ============ -->
+        <section id="brands" class="admin-section" aria-labelledby="brandsTitle">
+          <h2 id="brandsTitle" class="dash-section-title">Verified brand lookup</h2>
+          <p class="admin-note">A brand is shown to farmers only after it is verified with agricultural experts.</p>
+
+          <div class="table-wrap" role="region" aria-label="Brand lookup table" tabindex="0">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Generic name</th>
+                  <th scope="col">Local brand</th>
+                  <th scope="col">Verification</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="brandsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ USER FEEDBACK ============ -->
+        <section id="feedback" class="admin-section" aria-labelledby="feedbackTitle">
+          <h2 id="feedbackTitle" class="dash-section-title">User feedback</h2>
+
+          <ul class="feedback-list" id="feedbackList"></ul>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

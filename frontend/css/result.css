@@ -1,0 +1,252 @@
+/* =========================================================
+   CropCare AI – Result page styles
+   Uses variables from style.css and layout from dashboard.css.
+   Sections:
+   1. Demo banner and header
+   2. Warning box
+   3. Layout grid
+   4. Cards and image frame
+   5. Result rows, meters and severity pill
+   6. Actions
+   7. Responsive
+   ========================================================= */
+
+
+/* ---------- 1. Demo banner and header ---------- */
+.demo-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: var(--space-3);
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  border-radius: var(--radius-md);
+  color: #78350F;
+  font-size: 0.95rem;
+}
+
+.demo-banner i {
+  margin-top: 4px;
+}
+
+.result-header {
+  margin-bottom: var(--space-3);
+}
+
+.result-header h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 4px;
+}
+
+.result-date {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+
+/* ---------- 2. Low-confidence warning ---------- */
+.confidence-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-left: 5px solid #DC2626;
+  border-radius: var(--radius-md);
+  color: #7F1D1D;
+}
+
+.confidence-warning[hidden] {
+  display: none;
+}
+
+.confidence-warning i {
+  font-size: 1.3rem;
+  margin-top: 2px;
+  color: #DC2626;
+}
+
+
+/* ---------- 3. Layout grid ---------- */
+.result-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+
+/* ---------- 4. Cards and image frame ---------- */
+.result-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-2);
+}
+
+.card-title-spaced {
+  margin-top: var(--space-3);
+}
+
+.image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-2);
+  background: #F3F4F6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.image-caption {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.image-caption strong {
+  color: var(--green-900);
+}
+
+
+/* ---------- 5. Result rows, meters and severity pill ---------- */
+.result-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.result-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.result-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.result-row dt {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.result-row dd {
+  margin: 0;
+  color: var(--green-900);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Progress bar used for confidence and area */
+.meter {
+  width: 100%;
+  height: 12px;
+  background: #E5E7EB;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  transition: width 0.6s ease;
+}
+
+.meter-confidence { background: var(--green-500); }
+.meter-area       { background: #D97706; }
+
+.meter-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Severity pill colours (same idea as dashboard badges) */
+.severity-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: #E5E7EB;
+  color: #374151;
+}
+
+.severity-pill.sev-mild     { background: #DCFCE7; color: #166534; }
+.severity-pill.sev-moderate { background: #FEF3C7; color: #92400E; }
+.severity-pill.sev-severe   { background: #FEE2E2; color: #991B1B; }
+
+.note-text {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--space-3);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.note-text i {
+  color: var(--green-500);
+  margin-top: 4px;
+}
+
+
+/* ---------- 6. Actions ---------- */
+.result-actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.result-actions .btn {
+  width: 100%;
+}
+
+
+/* ---------- 7. Responsive ---------- */
+
+/* Tablets: image and results side by side not yet, keep stacked but roomier */
+@media (min-width: 600px) {
+  .result-card {
+    padding: var(--space-4);
+  }
+}
+
+/* Laptops: two columns, image on the left */
+@media (min-width: 900px) {
+  .result-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .image-frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter-fill {
+    transition: none;
+  }
+}

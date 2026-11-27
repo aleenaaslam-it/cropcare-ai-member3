@@ -1,0 +1,143 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History | CropCare AI</title>
+  <meta name="description" content="Review your previous CropCare AI crop diagnosis reports.">
+  <meta name="theme-color" content="#1B4332">
+
+  <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/diagnosis.css">
+  <link rel="stylesheet" href="css/result.css">
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="dash-page">
+
+  <a href="#history-main" class="skip-link">Skip to history</a>
+
+  <div class="dash-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <a href="index.html" class="sidebar-brand" aria-label="CropCare AI home">
+        <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo" class="sidebar-logo">
+      </a>
+
+      <nav>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="diagnosis.html" class="sidebar-link">
+              <i class="fa-solid fa-camera" aria-hidden="true"></i> New Diagnosis
+            </a>
+          </li>
+          <li>
+            <a href="history.html" class="sidebar-link is-active" aria-current="page">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> History
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ================= MAIN AREA ================= -->
+    <div class="dash-main">
+
+      <header class="dash-topbar">
+        <button type="button" class="icon-btn" id="sidebarToggle"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <p class="topbar-title">History</p>
+        <a href="diagnosis.html" class="btn btn-primary topbar-btn">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>New</span>
+        </a>
+      </header>
+
+      <main id="history-main" class="dash-content">
+
+        <header class="diag-header">
+          <h1>Diagnosis history</h1>
+          <p>Review your previous crop checks. Use search and filters to find a report.</p>
+        </header>
+
+        <!-- Demo tag -->
+        <p class="demo-tag" id="demoTag" hidden>
+          <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          Demo records. Real history will appear after the backend is connected.
+        </p>
+
+        <!-- ============ SEARCH AND FILTERS ============ -->
+        <section class="history-tools" aria-label="Search and filter reports">
+
+          <div class="search-box">
+            <label for="searchInput" class="sr-only">Search by disease or crop</label>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="searchInput" class="form-input search-input"
+                   placeholder="Search by disease or crop" autocomplete="off">
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-field">
+              <label for="cropFilter" class="form-label">Crop</label>
+              <select id="cropFilter" class="form-input">
+                <option value="all">All crops</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Sugarcane">Sugarcane</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="severityFilter" class="form-label">Severity</label>
+              <select id="severityFilter" class="form-input">
+                <option value="all">All severities</option>
+                <option value="Mild">Mild</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Severe">Severe</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-outline" id="resetFilters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+            </button>
+          </div>
+
+        </section>
+
+        <!-- Result count for screen readers and users -->
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+        <!-- ============ RECORDS LIST ============ -->
+        <ul class="history-list" id="historyList"></ul>
+
+        <!-- Shown when no record matches -->
+        <div class="empty-state" id="emptyState" hidden>
+          <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+          <p id="emptyText">No reports yet. Start your first diagnosis to see it here.</p>
+          <a href="diagnosis.html" class="btn btn-primary">Start Diagnosis</a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/history.js" defer></script>
+</body>
+</html>

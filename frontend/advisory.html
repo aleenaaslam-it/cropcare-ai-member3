@@ -1,0 +1,194 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Advisory | CropCare AI</title>
+  <meta name="description" content="Disease information, treatment and prevention guidance, and Urdu audio advice from CropCare AI.">
+  <meta name="theme-color" content="#1B4332">
+
+  <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/diagnosis.css">
+  <link rel="stylesheet" href="css/result.css">
+  <link rel="stylesheet" href="css/advisory.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="dash-page">
+
+  <a href="#advisory-main" class="skip-link">Skip to advisory</a>
+
+  <div class="dash-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <a href="index.html" class="sidebar-brand" aria-label="CropCare AI home">
+        <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo" class="sidebar-logo">
+      </a>
+
+      <nav>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="diagnosis.html" class="sidebar-link">
+              <i class="fa-solid fa-camera" aria-hidden="true"></i> New Diagnosis
+            </a>
+          </li>
+          <li>
+            <a href="history.html" class="sidebar-link">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> History
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ================= MAIN AREA ================= -->
+    <div class="dash-main">
+
+      <header class="dash-topbar">
+        <button type="button" class="icon-btn" id="sidebarToggle"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <p class="topbar-title">AI Advisory</p>
+        <a href="result.html" class="back-link" aria-label="Back to result">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back</span>
+        </a>
+      </header>
+
+      <main id="advisory-main" class="dash-content">
+
+        <!-- Demo / status banner -->
+        <div class="demo-banner" role="note">
+          <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          <span>
+            <strong>Advisory not connected yet.</strong>
+            Content below will come from verified agricultural sources after the knowledge base is built.
+          </span>
+        </div>
+
+        <header class="result-header">
+          <h1>AI Advisory</h1>
+          <p class="result-date">
+            For: <strong id="advisoryDisease">--</strong>
+            (<span id="advisoryCrop">--</span>, <span id="advisorySeverity">--</span>)
+          </p>
+        </header>
+
+        <!-- ============ DISEASE INFORMATION ============ -->
+        <section class="result-card advisory-section" aria-labelledby="infoTitle">
+          <h2 id="infoTitle" class="card-title">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Disease information
+          </h2>
+          <p class="pending-text" data-field="description">Pending verification.</p>
+        </section>
+
+        <!-- ============ SYMPTOMS ============ -->
+        <section class="result-card advisory-section" aria-labelledby="symptomsTitle">
+          <h2 id="symptomsTitle" class="card-title">
+            <i class="fa-solid fa-notes-medical" aria-hidden="true"></i> Symptoms
+          </h2>
+          <ul class="advisory-list" id="symptomsList">
+            <li class="pending-text">Pending verification.</li>
+          </ul>
+        </section>
+
+        <!-- ============ TREATMENT ============ -->
+        <section class="result-card advisory-section" aria-labelledby="treatmentTitle">
+          <h2 id="treatmentTitle" class="card-title">
+            <i class="fa-solid fa-kit-medical" aria-hidden="true"></i> Treatment guidance
+          </h2>
+          <p class="pending-text">
+            Treatment steps will be taken only from approved extension and research documents.
+            No treatment is shown until it is verified.
+          </p>
+          <ul class="advisory-list" id="treatmentList">
+            <li class="pending-text">Pending verification.</li>
+          </ul>
+        </section>
+
+        <!-- ============ PREVENTION ============ -->
+        <section class="result-card advisory-section" aria-labelledby="preventionTitle">
+          <h2 id="preventionTitle" class="card-title">
+            <i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Prevention tips
+          </h2>
+          <ul class="advisory-list" id="preventionList">
+            <li class="pending-text">Pending verification.</li>
+          </ul>
+        </section>
+
+        <!-- ============ LOCAL PRODUCTS ============ -->
+        <section class="result-card advisory-section" aria-labelledby="productsTitle">
+          <h2 id="productsTitle" class="card-title">
+            <i class="fa-solid fa-tags" aria-hidden="true"></i> Verified local products
+          </h2>
+          <p class="pending-text">
+            Product names are added only after they are checked with agricultural experts.
+            Until then, no brand is recommended here.
+          </p>
+        </section>
+
+        <!-- ============ URDU ADVISORY + AUDIO ============ -->
+        <section class="result-card advisory-section" aria-labelledby="urduTitle">
+          <h2 id="urduTitle" class="card-title">
+            <i class="fa-solid fa-language" aria-hidden="true"></i> Urdu advisory
+          </h2>
+
+          <div class="urdu-text" lang="ur" dir="rtl">
+            <p class="pending-text" dir="ltr" lang="en">Urdu advisory text will appear here after verification.</p>
+          </div>
+
+          <div class="audio-player" aria-label="Urdu audio controls">
+            <button type="button" class="audio-btn" id="playBtn" aria-label="Play audio">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="audio-btn" id="pauseBtn" aria-label="Pause audio">
+              <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="audio-btn" id="replayBtn" aria-label="Replay audio">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            </button>
+            <span class="audio-status" id="audioStatus" aria-live="polite">Audio not available yet.</span>
+          </div>
+
+          <!-- Audio source is empty until the backend creates the Urdu voice file -->
+          <audio id="advisoryAudio" preload="none"></audio>
+        </section>
+
+        <!-- ============ ACTIONS ============ -->
+        <div class="advisory-actions">
+          <button type="button" class="btn btn-primary btn-large" id="printBtn">
+            <i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save as PDF
+          </button>
+          <a href="result.html" class="btn btn-outline btn-large">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Result
+          </a>
+        </div>
+
+        <p class="note-text">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          This advisory supports decision-making. It does not replace advice from a local agricultural or plant-pathology expert.
+        </p>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/advisory.js" defer></script>
+</body>
+</html>

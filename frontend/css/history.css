@@ -1,0 +1,237 @@
+/* =========================================================
+   CropCare AI – History page styles
+   Uses variables from style.css, layout from dashboard.css,
+   and some shared classes from diagnosis.css and result.css.
+   Sections:
+   1. Search and filter bar
+   2. Result count
+   3. History list and cards
+   4. Responsive
+   ========================================================= */
+
+
+/* ---------- 1. Search and filter bar ---------- */
+.history-tools {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  padding: var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box > i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  padding-left: 42px;
+}
+
+/* Search input type "search" shows a clear button in some browsers; keep it clean */
+.search-input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.filter-group {
+  display: grid;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-field .form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--green-900);
+}
+
+/* Select boxes use the same look as form inputs from auth.css */
+.filter-field select.form-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-size: 0.975rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.filter-field select.form-input:focus {
+  outline: none;
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.18);
+}
+
+.history-tools .btn {
+  width: 100%;
+}
+
+
+/* ---------- 2. Result count ---------- */
+.result-count {
+  margin-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+
+/* ---------- 3. History list and cards ---------- */
+.history-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.history-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.history-card:hover {
+  border-color: var(--green-500);
+  box-shadow: var(--shadow-md);
+}
+
+.history-card-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.history-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-size: 1.3rem;
+}
+
+.history-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.history-info strong {
+  color: var(--green-900);
+  font-size: 1.05rem;
+}
+
+.history-info span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.history-card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-date {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.history-card .btn {
+  min-height: 42px;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+}
+
+/* Severity badge colours (same as dashboard.css) are reused from .sev-* classes */
+.history-meta .badge-severity {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+
+/* ---------- 4. Responsive ---------- */
+
+/* Tablets: search and filters on one row */
+@media (min-width: 600px) {
+  .history-tools {
+    padding: var(--space-3);
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .filter-group {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .history-tools .btn {
+    width: auto;
+  }
+
+  .history-card {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .history-card-top {
+    grid-column: 1 / 2;
+  }
+
+  .history-card-bottom {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Laptops: a bit more room */
+@media (min-width: 900px) {
+  .history-card-bottom {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-card {
+    transition: none;
+  }
+}

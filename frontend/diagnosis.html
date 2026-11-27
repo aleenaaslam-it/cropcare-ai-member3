@@ -1,0 +1,193 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Diagnosis | CropCare AI</title>
+  <meta name="description" content="Upload a leaf photo to start a CropCare AI crop disease check.">
+  <meta name="theme-color" content="#1B4332">
+
+  <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/diagnosis.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="dash-page">
+
+  <a href="#diag-main" class="skip-link">Skip to diagnosis form</a>
+
+  <div class="dash-layout">
+
+    <!-- ================= SIDEBAR (same as dashboard) ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <a href="index.html" class="sidebar-brand" aria-label="CropCare AI home">
+        <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo" class="sidebar-logo">
+      </a>
+
+      <nav>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="diagnosis.html" class="sidebar-link is-active" aria-current="page">
+              <i class="fa-solid fa-camera" aria-hidden="true"></i> New Diagnosis
+            </a>
+          </li>
+          <li>
+            <a href="history.html" class="sidebar-link">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> History
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ================= MAIN AREA ================= -->
+    <div class="dash-main">
+
+      <header class="dash-topbar">
+        <button type="button" class="icon-btn" id="sidebarToggle"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <p class="topbar-title">New Diagnosis</p>
+        <a href="dashboard.html" class="back-link" aria-label="Back to dashboard">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back</span>
+        </a>
+      </header>
+
+      <main id="diag-main" class="dash-content">
+
+        <!-- Page heading -->
+        <header class="diag-header">
+          <h1>Check your crop leaf</h1>
+          <p>Select your crop, then upload a clear photo of one affected leaf.</p>
+        </header>
+
+        <!-- Form-level message (errors) -->
+        <div id="diagMessage" class="form-message" role="alert" aria-live="assertive"></div>
+
+        <div class="diag-grid">
+
+          <!-- ============ LEFT: FORM ============ -->
+          <section class="diag-card" aria-labelledby="step1-title">
+
+            <!-- STEP 1: crop -->
+            <h2 id="step1-title" class="diag-step-title">
+              <span class="step-badge" aria-hidden="true">1</span> Select crop
+            </h2>
+
+            <fieldset class="crop-options">
+              <legend class="sr-only">Choose a crop</legend>
+
+              <label class="crop-option">
+                <input type="radio" name="crop" value="wheat" id="cropWheat">
+                <span class="crop-option-box">
+                  <i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>
+                  <span>Wheat</span>
+                </span>
+              </label>
+
+              <label class="crop-option">
+                <input type="radio" name="crop" value="sugarcane" id="cropSugarcane">
+                <span class="crop-option-box">
+                  <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                  <span>Sugarcane</span>
+                </span>
+              </label>
+            </fieldset>
+            <span id="cropError" class="field-error" aria-live="polite"></span>
+
+            <!-- STEP 2: image -->
+            <h2 class="diag-step-title step-spaced">
+              <span class="step-badge" aria-hidden="true">2</span> Upload leaf photo
+            </h2>
+
+            <!-- Upload area: shown when no image is chosen -->
+            <div class="upload-zone" id="uploadZone">
+              <i class="fa-solid fa-cloud-arrow-up upload-icon" aria-hidden="true"></i>
+              <p class="upload-title">Choose a photo from your device</p>
+              <p class="upload-hint">JPG or PNG, up to 5 MB. Good light and a clear, close view work best.</p>
+
+              <div class="upload-actions">
+                <label class="btn btn-primary" for="fileInput">
+                  <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose Image
+                </label>
+                <button type="button" class="btn btn-outline" id="cameraBtn">
+                  <i class="fa-solid fa-camera" aria-hidden="true"></i> Use Camera
+                </button>
+              </div>
+
+              <input type="file" id="fileInput" name="leafImage"
+                     accept="image/jpeg,image/png" class="sr-only" aria-describedby="fileError">
+            </div>
+
+            <!-- Camera box: shown only when camera is open -->
+            <div class="camera-box" id="cameraBox" hidden>
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <div class="upload-actions">
+                <button type="button" class="btn btn-primary" id="captureBtn">
+                  <i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Take Photo
+                </button>
+                <button type="button" class="btn btn-outline" id="closeCameraBtn">Cancel</button>
+              </div>
+            </div>
+
+            <span id="fileError" class="field-error" aria-live="polite"></span>
+
+            <!-- Preview: shown after an image is chosen -->
+            <div class="preview-box" id="previewBox" hidden>
+              <img id="previewImage" alt="Preview of the selected leaf photo">
+              <div class="upload-actions">
+                <button type="button" class="btn btn-outline" id="changeBtn">
+                  <i class="fa-solid fa-rotate" aria-hidden="true"></i> Change Image
+                </button>
+                <button type="button" class="btn btn-light-danger" id="removeBtn">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i> Remove
+                </button>
+              </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="tips-box">
+              <p class="tips-title"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Tips for a good photo</p>
+              <ul>
+                <li>Take the photo in daylight, not in shadow.</li>
+                <li>Keep one leaf in the frame, filling most of the picture.</li>
+                <li>Avoid blur. Hold the phone steady.</li>
+              </ul>
+            </div>
+
+            <!-- STEP 3: analyze -->
+            <button type="button" class="btn btn-primary btn-large btn-block analyze-btn" id="analyzeBtn" disabled>
+              <span class="btn-text">Analyze Image</span>
+            </button>
+
+            <p class="analyze-note">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              The AI analysis will be connected after the backend is ready. This page only checks and previews your photo.
+            </p>
+
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/diagnosis.js" defer></script>
+</body>
+</html>

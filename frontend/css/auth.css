@@ -1,0 +1,253 @@
+/* =========================================================
+   CropCare AI – Auth pages styles (login & register)
+   Uses variables from style.css, so link style.css first.
+   ========================================================= */
+
+/* Page background and centering */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top right, var(--green-100), transparent 45%),
+    var(--cream-50);
+}
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-2);
+}
+
+/* Main card */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-4) var(--space-3);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.auth-logo {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+}
+
+.auth-logo img {
+  height: 56px;
+  width: auto;
+}
+
+.auth-title {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+  font-size: 0.975rem;
+}
+
+/* Form fields */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--green-900);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 48px;               /* touch-friendly */
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input::placeholder {
+  color: #9CA3AF;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.18);
+}
+
+/* Red border and message when a field is invalid */
+.form-input.is-invalid {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.field-error {
+  display: none;
+  font-size: 0.875rem;
+  color: #B91C1C;
+}
+
+.field-error.visible {
+  display: block;
+}
+
+/* Password field with show/hide button inside */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .form-input {
+  padding-right: 52px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  color: var(--green-900);
+  background: var(--green-100);
+}
+
+/* Password strength hint (register page) */
+.password-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Small row: "Remember me" and "Forgot password" */
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  font-size: 0.925rem;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green-500);
+}
+
+.text-link {
+  color: var(--green-500);
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Submit button full width */
+.btn-block {
+  width: 100%;
+}
+
+/* Message box (success or error from form) */
+.form-message {
+  display: none;
+  margin-bottom: var(--space-2);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.form-message.visible {
+  display: block;
+}
+
+.form-message.error {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.form-message.success {
+  background: var(--green-100);
+  color: var(--green-900);
+  border: 1px solid #B7E4C7;
+}
+
+/* Footer text under the form */
+.auth-footer-text {
+  text-align: center;
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Back to home link */
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-2);
+  color: var(--green-900);
+  font-weight: 500;
+}
+
+.back-home:hover {
+  text-decoration: underline;
+}
+
+/* Loading state for the submit button */
+.btn.is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Small screens: less padding so the form fits */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: var(--space-3) var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-input {
+    transition: none;
+  }
+}

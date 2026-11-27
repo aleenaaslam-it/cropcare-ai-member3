@@ -1,0 +1,248 @@
+/* =========================================================
+   CropCare AI – Admin dashboard styles
+   Uses variables from style.css and layout from dashboard.css.
+   Sections:
+   1. Sidebar and topbar extras
+   2. Sections and headings
+   3. Stat cards
+   4. Tables
+   5. Feedback list
+   6. Buttons and tags
+   7. Responsive
+   ========================================================= */
+
+
+/* ---------- 1. Sidebar and topbar extras ---------- */
+.sidebar-role {
+  margin-bottom: var(--space-2);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.admin-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--green-900);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+/* ---------- 2. Sections and headings ---------- */
+.admin-section {
+  margin-bottom: var(--space-4);
+  scroll-margin-top: calc(var(--navbar-height) + 12px);
+}
+
+.admin-note {
+  margin-bottom: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.925rem;
+}
+
+.btn-small {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 0.925rem;
+}
+
+.btn-small:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ---------- 3. Stat cards ---------- */
+.stat-grid {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 1fr 1fr;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card i {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--green-900);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+
+/* ---------- 4. Tables ---------- */
+/* The wrapper scrolls sideways on phones, so the page itself never does */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 560px;              /* keeps columns readable on phones */
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  background: var(--cream-50);
+  color: var(--green-900);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background: #F9FAFB;
+}
+
+.table-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pending  { background: #FEF3C7; color: #92400E; }
+.status-verified { background: #DCFCE7; color: #166534; }
+.status-draft    { background: #E5E7EB; color: #374151; }
+
+.table-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--green-900);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.table-action:hover {
+  border-color: var(--green-500);
+  color: var(--green-500);
+}
+
+.table-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* ---------- 5. Feedback list ---------- */
+.feedback-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.feedback-item {
+  padding: var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green-500);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.feedback-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.feedback-meta strong {
+  color: var(--green-900);
+}
+
+.feedback-text {
+  color: var(--text);
+}
+
+
+/* ---------- 6. Responsive ---------- */
+
+/* Tablets: 4 stat cards in one row */
+@media (min-width: 600px) {
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .admin-section {
+    padding: 0;
+  }
+}
+
+/* Laptops: 5 stat cards in one row */
+@media (min-width: 900px) {
+  .stat-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .admin-table {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table-action,
+  .stat-card {
+    transition: none;
+  }
+}

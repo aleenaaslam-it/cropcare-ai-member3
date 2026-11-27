@@ -1,0 +1,447 @@
+/* =========================================================
+   CropCare AI – Dashboard styles
+   Uses variables from style.css, so link style.css first.
+   Sections:
+   1. Page layout (sidebar + main area)
+   2. Sidebar
+   3. Top bar
+   4. Welcome card
+   5. Crop selection cards
+   6. Report list and empty state
+   7. Responsive (laptop and up)
+   ========================================================= */
+
+
+/* ---------- 1. Page layout ---------- */
+.dash-page {
+  background: #F4F7F5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.dash-layout {
+  min-height: 100vh;
+  display: block;                 /* mobile: sidebar is off-canvas */
+}
+
+.dash-main {
+  min-width: 0;                   /* stops wide content from pushing the page sideways */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  padding: var(--space-3) var(--space-2) var(--space-5);
+}
+
+
+/* ---------- 2. Sidebar ---------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: var(--green-900);
+  color: var(--white);
+  padding: var(--space-3) var(--space-2);
+  transform: translateX(-100%);   /* hidden on mobile */
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-brand {
+  display: inline-block;
+  background: var(--white);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+}
+
+.sidebar-logo {
+  height: 40px;
+  width: auto;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;               /* touch-friendly */
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-link i {
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.sidebar-link.is-active {
+  background: var(--green-500);
+  color: var(--white);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Dark background behind the open sidebar (mobile only) */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.sidebar-overlay[hidden] {
+  display: none;
+}
+
+
+/* ---------- 3. Top bar ---------- */
+.dash-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--green-900);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1.2rem;
+  color: var(--green-900);
+  cursor: pointer;
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--green-100);
+  border-radius: var(--radius-pill);
+  color: var(--green-900);
+  font-weight: 600;
+  font-size: 0.9rem;
+  max-width: 180px;
+}
+
+.user-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-chip i {
+  font-size: 1.2rem;
+}
+
+
+/* ---------- 4. Welcome card ---------- */
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, var(--green-900) 0%, var(--green-500) 100%);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.welcome-card h1 {
+  color: var(--white);
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  margin-bottom: 6px;
+}
+
+.welcome-card p {
+  opacity: 0.92;
+}
+
+.welcome-card .btn {
+  align-self: flex-start;
+  background: var(--white);
+  color: var(--green-900);
+}
+
+.welcome-card .btn:hover {
+  background: var(--green-100);
+}
+
+
+/* ---------- 5. Crop selection cards ---------- */
+.dash-section {
+  margin-bottom: var(--space-4);
+}
+
+.dash-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.dash-section-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-2);
+}
+
+.dash-section-head .dash-section-title {
+  margin-bottom: 0;
+}
+
+.crop-select-grid {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.crop-select-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.crop-select-card:hover {
+  border-color: var(--green-500);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.crop-select-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-size: 1.6rem;
+}
+
+.crop-select-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.crop-select-text strong {
+  color: var(--green-900);
+  font-size: 1.1rem;
+}
+
+.crop-select-text small {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.crop-select-arrow {
+  color: var(--green-500);
+}
+
+
+/* ---------- 6. Report list and empty state ---------- */
+.demo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-2);
+  padding: 6px 12px;
+  background: #FEF3C7;
+  color: #92400E;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+}
+
+.demo-tag[hidden] {
+  display: none;
+}
+
+.report-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.report-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.report-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.report-main strong {
+  color: var(--green-900);
+}
+
+.report-main span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.report-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge-severity {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sev-mild     { background: #DCFCE7; color: #166534; }
+.sev-moderate { background: #FEF3C7; color: #92400E; }
+.sev-severe   { background: #FEE2E2; color: #991B1B; }
+
+.report-date {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  background: var(--white);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 2.5rem;
+  color: var(--green-500);
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+
+/* ---------- 7. Responsive ---------- */
+
+/* Tablets: crop cards side by side */
+@media (min-width: 600px) {
+  .crop-select-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .welcome-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .welcome-card .btn {
+    align-self: auto;
+    flex-shrink: 0;
+  }
+}
+
+/* Laptops and desktops: sidebar is always visible */
+@media (min-width: 900px) {
+  .sidebar {
+    transform: none;            /* always visible */
+  }
+
+  .sidebar-overlay,
+  #sidebarToggle {
+    display: none !important;   /* no hamburger needed */
+  }
+
+  .dash-layout {
+    display: flex;
+  }
+
+  .dash-main {
+    flex: 1;
+    margin-left: 260px;         /* leave space for the sidebar */
+  }
+
+  .dash-content {
+    padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .crop-select-card {
+    transition: none;
+  }
+}

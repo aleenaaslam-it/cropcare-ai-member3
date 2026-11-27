@@ -1,0 +1,142 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CropCare AI</title>
+  <meta name="description" content="Your CropCare AI dashboard. Start a new crop diagnosis or review previous reports.">
+  <meta name="theme-color" content="#1B4332">
+
+  <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="dash-page">
+
+  <a href="#dash-main" class="skip-link">Skip to dashboard content</a>
+
+  <div class="dash-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+
+      <a href="index.html" class="sidebar-brand" aria-label="CropCare AI home">
+        <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo" class="sidebar-logo">
+      </a>
+
+      <nav>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="dashboard.html" class="sidebar-link is-active" aria-current="page">
+              <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="diagnosis.html" class="sidebar-link">
+              <i class="fa-solid fa-camera" aria-hidden="true"></i> New Diagnosis
+            </a>
+          </li>
+          <li>
+            <a href="history.html" class="sidebar-link">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> History
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Dark overlay behind the sidebar on mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ================= MAIN AREA ================= -->
+    <div class="dash-main">
+
+      <!-- Top bar -->
+      <header class="dash-topbar">
+        <button type="button" class="icon-btn" id="sidebarToggle"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <p class="topbar-title">Dashboard</p>
+
+        <div class="user-chip" aria-label="Logged in user">
+          <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+          <span id="userName">Farmer</span>
+        </div>
+      </header>
+
+      <main id="dash-main" class="dash-content">
+
+        <!-- Welcome card -->
+        <section class="welcome-card" aria-labelledby="welcome-title">
+          <div>
+            <h1 id="welcome-title">Welcome, <span id="welcomeName">Farmer</span></h1>
+            <p>Upload a leaf photo to check for crop disease and get advice.</p>
+          </div>
+          <a href="diagnosis.html" class="btn btn-primary btn-large">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> New Diagnosis
+          </a>
+        </section>
+
+        <!-- Crop selection -->
+        <section class="dash-section" aria-labelledby="crop-title">
+          <h2 id="crop-title" class="dash-section-title">Select a crop</h2>
+
+          <div class="crop-select-grid">
+            <a href="diagnosis.html?crop=wheat" class="crop-select-card">
+              <span class="crop-select-icon" aria-hidden="true"><i class="fa-solid fa-wheat-awn"></i></span>
+              <span class="crop-select-text">
+                <strong>Wheat</strong>
+                <small>Rust, Powdery Mildew and Healthy classes</small>
+              </span>
+              <i class="fa-solid fa-chevron-right crop-select-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="diagnosis.html?crop=sugarcane" class="crop-select-card">
+              <span class="crop-select-icon" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+              <span class="crop-select-text">
+                <strong>Sugarcane</strong>
+                <small>Red Rot, Mosaic, Rust, Yellow Leaf and Healthy</small>
+              </span>
+              <i class="fa-solid fa-chevron-right crop-select-arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- Recent reports -->
+        <section class="dash-section" aria-labelledby="recent-title">
+          <div class="dash-section-head">
+            <h2 id="recent-title" class="dash-section-title">Recent reports</h2>
+            <a href="history.html" class="text-link">View all</a>
+          </div>
+
+          <p class="demo-tag" id="demoTag" hidden>
+            <i class="fa-solid fa-flask" aria-hidden="true"></i>
+            Demo data. Real reports will appear after the backend is connected.
+          </p>
+
+          <!-- JavaScript fills this list -->
+          <ul class="report-list" id="reportList" aria-live="polite"></ul>
+
+          <!-- Shown when there are no reports -->
+          <div class="empty-state" id="emptyState" hidden>
+            <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+            <p>No reports yet. Start your first diagnosis to see it here.</p>
+            <a href="diagnosis.html" class="btn btn-primary">Start Diagnosis</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

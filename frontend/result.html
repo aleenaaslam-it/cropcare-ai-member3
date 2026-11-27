@@ -1,0 +1,176 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnosis Result | CropCare AI</title>
+  <meta name="description" content="Your CropCare AI crop disease prediction, severity estimate and next steps.">
+  <meta name="theme-color" content="#1B4332">
+
+  <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/diagnosis.css">
+  <link rel="stylesheet" href="css/result.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="dash-page">
+
+  <a href="#result-main" class="skip-link">Skip to result</a>
+
+  <div class="dash-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <a href="index.html" class="sidebar-brand" aria-label="CropCare AI home">
+        <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo" class="sidebar-logo">
+      </a>
+
+      <nav>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="dashboard.html" class="sidebar-link">
+              <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="diagnosis.html" class="sidebar-link">
+              <i class="fa-solid fa-camera" aria-hidden="true"></i> New Diagnosis
+            </a>
+          </li>
+          <li>
+            <a href="history.html" class="sidebar-link">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> History
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ================= MAIN AREA ================= -->
+    <div class="dash-main">
+
+      <header class="dash-topbar">
+        <button type="button" class="icon-btn" id="sidebarToggle"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <p class="topbar-title">Diagnosis Result</p>
+        <a href="diagnosis.html" class="back-link" aria-label="Back to new diagnosis">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back</span>
+        </a>
+      </header>
+
+      <main id="result-main" class="dash-content">
+
+        <!-- Demo label: always visible on this page until the backend is connected -->
+        <div class="demo-banner" role="note">
+          <i class="fa-solid fa-flask" aria-hidden="true"></i>
+          <span><strong>Demo result.</strong> This is sample data to show the layout. It is not a real diagnosis.</span>
+        </div>
+
+        <header class="result-header">
+          <h1>Diagnosis Result</h1>
+          <p class="result-date" id="resultDate">Date: --</p>
+        </header>
+
+        <!-- Low-confidence warning (JavaScript shows it when needed) -->
+        <div class="confidence-warning" id="lowConfidenceWarning" role="alert" hidden>
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          <div>
+            <strong>Low confidence.</strong>
+            The model is not sure about this prediction. Please consult a local agricultural expert before taking any action.
+          </div>
+        </div>
+
+        <div class="result-grid">
+
+          <!-- ============ LEFT: IMAGE ============ -->
+          <section class="result-card image-card" aria-labelledby="imageTitle">
+            <h2 id="imageTitle" class="card-title">Uploaded leaf</h2>
+            <div class="image-frame">
+              <img id="leafImage" src="assets/images/cropcare-logo.png" alt="Uploaded leaf photo (demo placeholder)">
+            </div>
+            <p class="image-caption">
+              Crop: <strong id="cropName">Wheat</strong>
+            </p>
+          </section>
+
+          <!-- ============ RIGHT: RESULTS ============ -->
+          <section class="result-card" aria-labelledby="resultTitle">
+            <h2 id="resultTitle" class="card-title">Prediction</h2>
+
+            <dl class="result-list">
+              <div class="result-row">
+                <dt>Predicted disease</dt>
+                <dd id="diseaseName">--</dd>
+              </div>
+
+              <div class="result-row">
+                <dt>Model confidence</dt>
+                <dd>
+                  <div class="meter" role="meter" aria-label="Model confidence"
+                       aria-valuemin="0" aria-valuemax="100" id="confidenceMeter" aria-valuenow="0">
+                    <span class="meter-fill meter-confidence" id="confidenceFill"></span>
+                  </div>
+                  <span class="meter-label" id="confidenceText">--</span>
+                </dd>
+              </div>
+            </dl>
+
+            <h2 class="card-title card-title-spaced">Severity</h2>
+
+            <dl class="result-list">
+              <div class="result-row">
+                <dt>Estimated affected leaf area</dt>
+                <dd>
+                  <div class="meter" role="meter" aria-label="Affected leaf area"
+                       aria-valuemin="0" aria-valuemax="100" id="areaMeter" aria-valuenow="0">
+                    <span class="meter-fill meter-area" id="areaFill"></span>
+                  </div>
+                  <span class="meter-label" id="areaText">--</span>
+                </dd>
+              </div>
+
+              <div class="result-row">
+                <dt>Severity category</dt>
+                <dd>
+                  <span class="severity-pill" id="severityPill">--</span>
+                </dd>
+              </div>
+            </dl>
+
+            <p class="note-text">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              Predictions are decision-support only. They are not a guaranteed diagnosis.
+            </p>
+
+            <div class="result-actions">
+              <a href="advisory.html" class="btn btn-primary btn-large btn-block" id="advisoryBtn">
+                <i class="fa-solid fa-book-medical" aria-hidden="true"></i>
+                Get AI Advisory
+              </a>
+              <a href="diagnosis.html" class="btn btn-outline btn-block">
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                Check Another Leaf
+              </a>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/result.js" defer></script>
+</body>
+</html>
