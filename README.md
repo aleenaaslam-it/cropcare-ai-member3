@@ -4,11 +4,39 @@ An AI-powered crop health assistant for wheat and sugarcane farmers in Bhakkar, 
 
 > Final Year Project, BS Information Technology, Thal University Bhakkar (Department of Computer Science & IT). Academic prototype.
 
+## Screenshots
+
+### Home and Authentication
+
+| Home | Login | Register |
+|---|---|---|
+| ![Home](docs/01-home.png) | ![Login](docs/02-login.png) | ![Register](docs/03-register.png) |
+
+### Farmer Workflow
+
+| Dashboard | Diagnosis | Result |
+|---|---|---|
+| ![Dashboard](docs/04-dashboard.png) | ![Diagnosis](docs/05-diagnosis.png) | ![Result](docs/06-result.png) |
+
+| Advisory | History |
+|---|---|
+| ![Advisory](docs/07-advisory.png) | ![History](docs/08-history.png) |
+
+### Backend and Mobile
+
+| API Documentation | Mobile Home | Mobile Result |
+|---|---|---|
+| ![Swagger](docs/09-docs.png) | ![Mobile Home](docs/11-mobile-home.png) | ![Mobile Result](docs/12-mobile-result.png) |
+
+| GitHub Repository |
+|---|
+| ![GitHub](docs/10-github.png) |
+
 ## Features
 
 - Crop selection (Wheat or Sugarcane)
 - Leaf photo upload from device, or camera capture
-- Disease prediction with confidence score
+- Disease prediction with confidence score (demo stub until the model is ready)
 - Severity estimation: affected leaf area and Mild / Moderate / Severe category
 - Advisory page with treatment guidance and print / save as PDF
 - Login with backend authentication (demo account)
@@ -31,6 +59,7 @@ CropCareAI/
 │   ├── main.py              # FastAPI app and API routes
 │   └── services/
 │       └── ai_stub.py       # Placeholder AI functions (to be replaced)
+├── docs/                    # Screenshots used in this README
 ├── frontend/
 │   ├── index.html           # Home page
 │   ├── login.html           # Login
