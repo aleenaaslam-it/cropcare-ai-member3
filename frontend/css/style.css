@@ -624,3 +624,7 @@ h1, h2, h3, h4 {
     animation: none !important;
   }
 }
+/* Make the hidden attribute always hide elements (fixes banners showing by mistake) */
+[hidden] {
+  display: none !important;
+}

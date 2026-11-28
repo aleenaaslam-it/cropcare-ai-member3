@@ -1,127 +1,173 @@
 /* =========================================================
-   CropCare AI – Advisory page styles
-   Uses variables from style.css and layout from dashboard.css,
-   plus card styles from result.css.
+   CropCare AI – Advisory page styles (v2)
+   Uses variables from style.css and layout from dashboard.css.
    Sections:
-   1. Advisory sections and lists
-   2. Pending (not verified) text
-   3. Urdu text box
-   4. Audio player
-   5. Actions and print
-   6. Responsive
+   1. Header
+   2. Two-column layout
+   3. Cards and icons
+   4. Lists and placeholders
+   5. Audio player
+   6. Actions and print
+   7. Responsive
    ========================================================= */
 
 
-/* ---------- 1. Sections and lists ---------- */
-.advisory-section {
+/* ---------- 1. Header ---------- */
+.advisory-header {
   margin-bottom: var(--space-3);
 }
 
-.advisory-section .card-title i {
-  color: var(--green-500);
-  margin-right: 6px;
+.advisory-header h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 6px;
 }
 
-.advisory-list {
+.advisory-for {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.advisory-for strong {
+  color: var(--green-900);
+}
+
+.advisory-tags {
+  color: var(--text-muted);
+}
+
+
+/* ---------- 2. Two-column layout ---------- */
+.advisory-layout {
   display: grid;
-  gap: 8px;
-  padding-left: 0;
+  gap: var(--space-3);
+  align-items: start;
 }
 
-.advisory-list li {
-  position: relative;
-  padding-left: 22px;
-  color: var(--text);
-}
-
-/* Custom bullet point */
-.advisory-list li::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 0.65em;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green-500);
-}
-
-/* Pending items do not get a bullet */
-.advisory-list li.pending-text::before {
-  display: none;
-  padding-left: 0;
-}
-
-.advisory-list li.pending-text {
-  padding-left: 0;
+.advisory-main-col,
+.advisory-side-col {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 
-/* ---------- 2. Pending (not verified) text ---------- */
-.pending-text {
-  color: #6B7280;
-  font-style: italic;
-  background: #F9FAFB;
-  border: 1px dashed #D1D5DB;
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 8px;
+/* ---------- 3. Cards and icons ---------- */
+.advisory-section {
+  padding: var(--space-3);
+  margin: 0;
 }
 
-
-/* ---------- 3. Urdu text box ---------- */
-.urdu-text {
-  min-height: 120px;
-  padding: var(--space-2);
-  margin-bottom: var(--space-2);
-  background: var(--cream-50);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", serif;
-  font-size: 1.2rem;
-  line-height: 2.1;
-  color: var(--text);
+.advisory-card-head {
   display: flex;
   align-items: center;
+  gap: 12px;
+  margin-bottom: var(--space-2);
 }
 
-.urdu-text .pending-text {
+.advisory-card-head .card-title {
   margin: 0;
-  width: 100%;
-  font-family: system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+.advisory-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-size: 1.1rem;
+}
+
+.advisory-icon-green {
+  background: var(--green-500);
+  color: var(--white);
+}
+
+/* Treatment card gets a green left border to stand out */
+.advisory-highlight {
+  border-left: 5px solid var(--green-500);
 }
 
 
-/* ---------- 4. Audio player ---------- */
+/* ---------- 4. Lists and placeholders ---------- */
+.advisory-list {
+  display: grid;
+  gap: 10px;
+}
+
+.advice-item {
+  position: relative;
+  padding: 12px 14px 12px 36px;
+  background: var(--cream-50);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.advice-item::before {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  color: var(--green-500);
+}
+
+/* Placeholder text for sections not yet verified */
+.placeholder-text {
+  padding: 12px 14px;
+  background: var(--cream-50);
+  border: 1px dashed #C9D5CD;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Old pending text (used by some older markup) */
+.pending-text {
+  padding: 12px 14px;
+  background: var(--cream-50);
+  border: 1px dashed #C9D5CD;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+
+/* ---------- 5. Audio player ---------- */
 .audio-player {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
+  margin-bottom: 10px;
 }
 
 .audio-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border: none;
   border-radius: 50%;
   background: var(--green-900);
   color: var(--white);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   cursor: pointer;
   transition: background-color 0.2s, transform 0.1s;
 }
 
-.audio-btn:hover {
+.audio-btn:hover:not(:disabled) {
   background: var(--green-500);
 }
 
-.audio-btn:active {
+.audio-btn:active:not(:disabled) {
   transform: scale(0.95);
 }
 
@@ -131,40 +177,33 @@
 }
 
 .audio-status {
-  flex-basis: 100%;
-  margin-top: 4px;
   font-size: 0.9rem;
   color: var(--text-muted);
 }
 
-@media (min-width: 600px) {
-  .audio-status {
-    flex-basis: auto;
-    margin-top: 0;
-    margin-left: 6px;
-  }
-}
 
-
-/* ---------- 5. Actions and print ---------- */
+/* ---------- 6. Actions and print ---------- */
 .advisory-actions {
   display: grid;
   gap: var(--space-2);
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 .advisory-actions .btn {
   width: 100%;
 }
 
-/* When printing, hide the navigation and buttons */
+.advisory-disclaimer {
+  margin-top: var(--space-3);
+}
+
 @media print {
   .sidebar,
   .sidebar-overlay,
   .dash-topbar,
   .advisory-actions,
   .audio-player,
-  .demo-banner,
+  .advisory-demo-note,
   .skip-link {
     display: none !important;
   }
@@ -177,31 +216,23 @@
     padding: 0 !important;
   }
 
-  .result-card {
+  .advisory-section {
     box-shadow: none;
     break-inside: avoid;
   }
 }
 
 
-/* ---------- 6. Responsive ---------- */
-@media (min-width: 600px) {
-  .advisory-section {
-    padding: var(--space-4);
+/* ---------- 7. Responsive ---------- */
+
+/* Tablets and up: 2 columns (main advice on the left, audio and sources on the right) */
+@media (min-width: 900px) {
+  .advisory-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
 
   .advisory-actions {
     grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (min-width: 900px) {
-  .advisory-section {
-    max-width: 880px;
-  }
-
-  .urdu-text {
-    font-size: 1.35rem;
   }
 }
 
