@@ -1,9 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard | CropCare AI</title>
   <meta name="description" content="Your CropCare AI dashboard. Start a new crop diagnosis or review previous reports.">
-  <meta name="theme-color" content="#1B4332">
+  <meta name="theme-color" content="#123D2B">
 
   <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
@@ -19,7 +21,6 @@
 
     <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
-
       <a href="index.html" class="sidebar-brand" aria-label="CropCare AI home">
         <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo" class="sidebar-logo">
       </a>
@@ -51,13 +52,11 @@
       </div>
     </aside>
 
-    <!-- Dark overlay behind the sidebar on mobile -->
     <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
 
     <!-- ================= MAIN AREA ================= -->
     <div class="dash-main">
 
-      <!-- Top bar -->
       <header class="dash-topbar">
         <button type="button" class="icon-btn" id="sidebarToggle"
                 aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
@@ -83,6 +82,42 @@
           <a href="diagnosis.html" class="btn btn-primary btn-large">
             <i class="fa-solid fa-plus" aria-hidden="true"></i> New Diagnosis
           </a>
+        </section>
+
+        <!-- Stat cards (demo values until MySQL is connected) -->
+        <section class="dash-section" aria-labelledby="stats-title">
+          <div class="dash-section-head">
+            <h2 id="stats-title" class="dash-section-title">Overview</h2>
+            <span class="demo-chip">
+              <i class="fa-solid fa-flask" aria-hidden="true"></i> Demo values
+            </span>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-file-medical"></i></span>
+              <div>
+                <p class="stat-label">Total diagnoses</p>
+                <p class="stat-value" data-stat="total">0</p>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-green" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+              <div>
+                <p class="stat-label">Healthy crops</p>
+                <p class="stat-value" data-stat="healthy">0</p>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-amber" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
+              <div>
+                <p class="stat-label">Needs attention</p>
+                <p class="stat-value" data-stat="attention">0</p>
+              </div>
+            </article>
+          </div>
         </section>
 
         <!-- Crop selection -->
