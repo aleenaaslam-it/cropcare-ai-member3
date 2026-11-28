@@ -1,12 +1,12 @@
 /* =========================================================
-   CropCare AI – History page styles
-   Uses variables from style.css, layout from dashboard.css,
-   and some shared classes from diagnosis.css and result.css.
+   CropCare AI – History page styles (v2)
+   Uses variables from style.css and layout from dashboard.css.
    Sections:
    1. Search and filter bar
    2. Result count
-   3. History list and cards
-   4. Responsive
+   3. History table (desktop)
+   4. History cards (mobile)
+   5. Responsive
    ========================================================= */
 
 
@@ -14,7 +14,7 @@
 .history-tools {
   display: grid;
   gap: var(--space-2);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
   padding: var(--space-2);
   background: var(--white);
   border: 1px solid var(--border);
@@ -36,12 +36,21 @@
 }
 
 .search-input {
-  padding-left: 42px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px 10px 42px;
+  font-size: 0.975rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
 }
 
-/* Search input type "search" shows a clear button in some browsers; keep it clean */
-.search-input::-webkit-search-cancel-button {
-  cursor: pointer;
+.search-input:focus {
+  outline: none;
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 4px rgba(35, 131, 76, 0.15);
 }
 
 .filter-group {
@@ -58,11 +67,10 @@
 
 .filter-field .form-label {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--green-900);
 }
 
-/* Select boxes use the same look as form inputs from auth.css */
 .filter-field select.form-input {
   width: 100%;
   min-height: 46px;
@@ -79,11 +87,12 @@
 .filter-field select.form-input:focus {
   outline: none;
   border-color: var(--green-500);
-  box-shadow: 0 0 0 4px rgba(64, 145, 108, 0.18);
+  box-shadow: 0 0 0 4px rgba(35, 131, 76, 0.15);
 }
 
 .history-tools .btn {
   width: 100%;
+  min-height: 46px;
 }
 
 
@@ -91,11 +100,84 @@
 .result-count {
   margin-bottom: var(--space-2);
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.925rem;
 }
 
 
-/* ---------- 3. History list and cards ---------- */
+/* ---------- 3. History table (desktop) ---------- */
+.history-table-wrap {
+  display: none;               /* shown on tablets and laptops only */
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.history-table th,
+.history-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.history-table th {
+  background: var(--cream-50);
+  color: var(--green-900);
+  font-weight: 700;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+  background: #F9FBF9;
+}
+
+.crop-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--green-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-900);
+  font-size: 1.1rem;
+}
+
+.view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--green-500);
+  border-radius: var(--radius-pill);
+  color: var(--green-500);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.view-link:hover {
+  background: var(--green-500);
+  color: var(--white);
+}
+
+
+/* ---------- 4. History cards (mobile) ---------- */
 .history-list {
   display: grid;
   gap: var(--space-2);
@@ -109,31 +191,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s, border-color 0.2s;
-}
-
-.history-card:hover {
-  border-color: var(--green-500);
-  box-shadow: var(--shadow-md);
 }
 
 .history-card-top {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-}
-
-.history-icon {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--green-100);
-  color: var(--green-900);
-  font-size: 1.3rem;
 }
 
 .history-info {
@@ -144,12 +207,12 @@
 
 .history-info strong {
   color: var(--green-900);
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .history-info span {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .history-card-bottom {
@@ -170,68 +233,36 @@
 }
 
 .history-date {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-.history-card .btn {
-  min-height: 42px;
-  padding: 8px 18px;
-  font-size: 0.95rem;
-}
 
-/* Severity badge colours (same as dashboard.css) are reused from .sev-* classes */
-.history-meta .badge-severity {
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
+/* ---------- 5. Responsive ---------- */
 
-
-/* ---------- 4. Responsive ---------- */
-
-/* Tablets: search and filters on one row */
-@media (min-width: 600px) {
+/* Tablets and laptops: show the table, hide the mobile cards */
+@media (min-width: 768px) {
   .history-tools {
-    padding: var(--space-3);
-  }
-
-  .search-box {
-    width: 100%;
-  }
-
-  .filter-group {
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    align-items: end;
   }
 
   .history-tools .btn {
     width: auto;
   }
 
-  .history-card {
-    grid-template-columns: 1fr auto;
-    align-items: center;
+  .history-table-wrap {
+    display: block;
   }
 
-  .history-card-top {
-    grid-column: 1 / 2;
-  }
-
-  .history-card-bottom {
-    grid-column: 1 / -1;
+  .history-list {
+    display: none;
   }
 }
 
-/* Laptops: a bit more room */
-@media (min-width: 900px) {
-  .history-card-bottom {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .history-card {
-    transition: none;
+/* Phones: show the cards, hide the table */
+@media (max-width: 767px) {
+  .history-table-wrap {
+    display: none;
   }
 }

@@ -1,9 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>History | CropCare AI</title>
   <meta name="description" content="Review your previous CropCare AI crop diagnosis reports.">
-  <meta name="theme-color" content="#1B4332">
+  <meta name="theme-color" content="#123D2B">
 
   <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
@@ -64,7 +66,7 @@
           <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <p class="topbar-title">History</p>
-        <a href="diagnosis.html" class="btn btn-primary topbar-btn">
+        <a href="diagnosis.html" class="btn btn-primary btn-small topbar-btn">
           <i class="fa-solid fa-plus" aria-hidden="true"></i>
           <span>New</span>
         </a>
@@ -72,15 +74,15 @@
 
       <main id="history-main" class="dash-content">
 
-        <header class="diag-header">
+        <header class="advisory-header">
           <h1>Diagnosis history</h1>
-          <p>Review your previous crop checks. Use search and filters to find a report.</p>
+          <p class="advisory-for">Review your previous crop checks. Use search and filters to find a report.</p>
         </header>
 
-        <!-- Demo tag -->
+        <!-- Demo label -->
         <p class="demo-tag" id="demoTag" hidden>
           <i class="fa-solid fa-flask" aria-hidden="true"></i>
-          Demo records. Real history will appear after the backend is connected.
+          Demo records. Real history will appear after the database is connected.
         </p>
 
         <!-- ============ SEARCH AND FILTERS ============ -->
@@ -89,41 +91,55 @@
           <div class="search-box">
             <label for="searchInput" class="sr-only">Search by disease or crop</label>
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" id="searchInput" class="form-input search-input"
+            <input type="search" id="searchInput" class="search-input"
                    placeholder="Search by disease or crop" autocomplete="off">
           </div>
 
-          <div class="filter-group">
-            <div class="filter-field">
-              <label for="cropFilter" class="form-label">Crop</label>
-              <select id="cropFilter" class="form-input">
-                <option value="all">All crops</option>
-                <option value="Wheat">Wheat</option>
-                <option value="Sugarcane">Sugarcane</option>
-              </select>
-            </div>
-
-            <div class="filter-field">
-              <label for="severityFilter" class="form-label">Severity</label>
-              <select id="severityFilter" class="form-input">
-                <option value="all">All severities</option>
-                <option value="Mild">Mild</option>
-                <option value="Moderate">Moderate</option>
-                <option value="Severe">Severe</option>
-              </select>
-            </div>
-
-            <button type="button" class="btn btn-outline" id="resetFilters">
-              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
-            </button>
+          <div class="filter-field">
+            <label for="cropFilter" class="form-label">Crop</label>
+            <select id="cropFilter" class="form-input">
+              <option value="all">All crops</option>
+              <option value="Wheat">Wheat</option>
+              <option value="Sugarcane">Sugarcane</option>
+            </select>
           </div>
+
+          <div class="filter-field">
+            <label for="severityFilter" class="form-label">Severity</label>
+            <select id="severityFilter" class="form-input">
+              <option value="all">All severities</option>
+              <option value="Mild">Mild</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Severe">Severe</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-outline" id="resetFilters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+          </button>
 
         </section>
 
-        <!-- Result count for screen readers and users -->
+        <!-- Result count -->
         <p class="result-count" id="resultCount" aria-live="polite"></p>
 
-        <!-- ============ RECORDS LIST ============ -->
+        <!-- ============ TABLE (tablets and laptops) ============ -->
+        <div class="history-table-wrap" role="region" aria-label="Diagnosis history table" tabindex="0">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th scope="col">Crop</th>
+                <th scope="col">Disease</th>
+                <th scope="col">Severity</th>
+                <th scope="col">Date</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- ============ CARDS (phones) ============ -->
         <ul class="history-list" id="historyList"></ul>
 
         <!-- Shown when no record matches -->

@@ -3,10 +3,11 @@
    1. Demo records (replace with MySQL data later)
    2. Search by disease or crop
    3. Filter by crop and severity
-   4. Show the list, result count and empty state
-   5. "View report" opens result.html
+   4. Show records in a table (tablet and laptop) and cards (phone)
+   5. Show count and empty state
+   6. "View report" opens result.html
 
-   NOTE: All records are DEMO data.
+   NOTE: All records are DEMO data. Nothing is saved here.
    ========================================================= */
 
 (function () {
@@ -27,35 +28,86 @@
   ];
 
   // ---------- Element references ----------
-  const historyList   = document.getElementById('historyList');
+  const tableBody     = document.getElementById('historyTableBody');
+  const cardList      = document.getElementById('historyList');
   const emptyState    = document.getElementById('emptyState');
   const emptyText     = document.getElementById('emptyText');
   const resultCount   = document.getElementById('resultCount');
   const demoTag       = document.getElementById('demoTag');
 
-  const searchInput   = document.getElementById('searchInput');
-  const cropFilter    = document.getElementById('cropFilter');
-  const severityFilter= document.getElementById('severityFilter');
-  const resetBtn      = document.getElementById('resetFilters');
+  const searchInput    = document.getElementById('searchInput');
+  const cropFilter     = document.getElementById('cropFilter');
+  const severityFilter = document.getElementById('severityFilter');
+  const resetBtn       = document.getElementById('resetFilters');
 
-  if (!historyList) return;   // safety check
+  if (!tableBody || !cardList) return;   // safety check
 
-  // ---------- Helper: create one record card ----------
-  // Uses textContent, so no HTML injection is possible
+  // ---------- Helpers ----------
+
+  function cropIcon(crop) {
+    return crop === 'Wheat' ? 'fa-wheat-awn' : 'fa-leaf';
+  }
+
+  function severityClass(severity) {
+    return 'sev-' + String(severity).toLowerCase();
+  }
+
+  function viewUrl(record) {
+    return 'result.html?id=' + encodeURIComponent(record.id);
+  }
+
+  // Table row (tablets and laptops)
+  function createRow(record) {
+    const tr = document.createElement('tr');
+
+    const cropCell = document.createElement('td');
+    const cropWrap = document.createElement('span');
+    cropWrap.className = 'crop-thumb';
+    cropWrap.setAttribute('aria-hidden', 'true');
+    cropWrap.innerHTML = '<i class="fa-solid ' + cropIcon(record.crop) + '"></i>';
+    cropCell.appendChild(cropWrap);
+    cropCell.appendChild(document.createTextNode(' ' + record.crop));
+
+    const diseaseCell = document.createElement('td');
+    diseaseCell.textContent = record.disease;
+
+    const severityCell = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = 'badge-severity ' + severityClass(record.severity);
+    badge.textContent = record.severity;
+    severityCell.appendChild(badge);
+
+    const dateCell = document.createElement('td');
+    dateCell.textContent = record.date;
+
+    const actionCell = document.createElement('td');
+    const link = document.createElement('a');
+    link.className = 'view-link';
+    link.href = viewUrl(record);
+    link.setAttribute('aria-label', 'View report: ' + record.disease + ', ' + record.crop + ', ' + record.date);
+    link.innerHTML = '<i class="fa-solid fa-eye" aria-hidden="true"></i> View';
+    actionCell.appendChild(link);
+
+    tr.appendChild(cropCell);
+    tr.appendChild(diseaseCell);
+    tr.appendChild(severityCell);
+    tr.appendChild(dateCell);
+    tr.appendChild(actionCell);
+    return tr;
+  }
+
+  // Card (phones)
   function createCard(record) {
     const li = document.createElement('li');
     li.className = 'history-card';
 
-    // Top: icon + crop and disease
     const top = document.createElement('div');
     top.className = 'history-card-top';
 
     const icon = document.createElement('span');
-    icon.className = 'history-icon';
+    icon.className = 'crop-thumb';
     icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = record.crop === 'Wheat'
-      ? '<i class="fa-solid fa-wheat-awn"></i>'
-      : '<i class="fa-solid fa-leaf"></i>';
+    icon.innerHTML = '<i class="fa-solid ' + cropIcon(record.crop) + '"></i>';
 
     const info = document.createElement('div');
     info.className = 'history-info';
@@ -71,7 +123,6 @@
     top.appendChild(icon);
     top.appendChild(info);
 
-    // Bottom: severity, date and button
     const bottom = document.createElement('div');
     bottom.className = 'history-card-bottom';
 
@@ -79,7 +130,7 @@
     meta.className = 'history-meta';
 
     const badge = document.createElement('span');
-    badge.className = 'badge-severity sev-' + record.severity.toLowerCase();
+    badge.className = 'badge-severity ' + severityClass(record.severity);
     badge.textContent = record.severity;
 
     const date = document.createElement('span');
@@ -89,14 +140,14 @@
     meta.appendChild(badge);
     meta.appendChild(date);
 
-    const viewBtn = document.createElement('a');
-    viewBtn.className = 'btn btn-outline';
-    viewBtn.href = 'result.html?id=' + encodeURIComponent(record.id);
-    viewBtn.setAttribute('aria-label', 'View report: ' + record.disease + ', ' + record.crop + ', ' + record.date);
-    viewBtn.innerHTML = '<i class="fa-solid fa-eye" aria-hidden="true"></i> View report';
+    const link = document.createElement('a');
+    link.className = 'view-link';
+    link.href = viewUrl(record);
+    link.setAttribute('aria-label', 'View report: ' + record.disease + ', ' + record.crop + ', ' + record.date);
+    link.innerHTML = '<i class="fa-solid fa-eye" aria-hidden="true"></i> View report';
 
     bottom.appendChild(meta);
-    bottom.appendChild(viewBtn);
+    bottom.appendChild(link);
 
     li.appendChild(top);
     li.appendChild(bottom);
@@ -124,7 +175,8 @@
 
   // ---------- Render ----------
   function render() {
-    historyList.innerHTML = '';
+    tableBody.innerHTML = '';
+    cardList.innerHTML = '';
 
     if (!SHOW_DEMO_DATA) {
       emptyState.hidden = false;
@@ -145,8 +197,10 @@
     }
 
     emptyState.hidden = true;
+
     records.forEach(function (record) {
-      historyList.appendChild(createCard(record));
+      tableBody.appendChild(createRow(record));
+      cardList.appendChild(createCard(record));
     });
 
     resultCount.textContent = 'Showing ' + records.length + ' of ' + DEMO_RECORDS.length + ' reports';
