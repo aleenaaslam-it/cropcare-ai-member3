@@ -186,3 +186,125 @@
     font-size: 280px;
   }
 }
+/* ---------- Mobile: hide the brand panel, show only the form ---------- */
+@media (max-width: 899px) {
+  .login-brand-panel {
+    display: none;
+  }
+
+  .login-form-panel {
+    min-height: 100vh;
+    align-items: flex-start;
+    padding-top: var(--space-3);
+  }
+}
+
+
+/* ---------- Divider and social buttons ---------- */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: var(--space-3) 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.social-buttons {
+  display: grid;
+  gap: 10px;
+}
+
+.social-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #111827;
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.social-icon-google {
+  color: #EA4335;
+}
+
+.social-icon-apple {
+  color: var(--white);
+}
+
+.soon-tag {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+/* ---------- Desktop brand panel: compact, balanced, fits the screen ---------- */
+@media (min-width: 900px) {
+  .login-brand-panel {
+    flex: 1 1 50%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+
+  .login-brand-inner {
+    max-width: 380px;
+  }
+
+  .login-brand-logo {
+    margin-bottom: var(--space-2);
+  }
+
+  .login-brand-title {
+    font-size: 2rem;
+    margin-bottom: 6px;
+  }
+
+  .login-brand-text {
+    margin-bottom: var(--space-2);
+    font-size: 1rem;
+  }
+
+  .login-brand-points {
+    gap: 8px;
+    max-width: 360px;
+  }
+
+  .login-brand-points li {
+    font-size: 0.92rem;
+  }
+
+  .login-brand-watermark {
+    font-size: 240px;
+    right: -50px;
+    bottom: -60px;
+  }
+
+  .login-form-panel {
+    flex: 1 1 50%;
+    align-items: center;
+    padding: var(--space-4) var(--space-4);
+  }
+}
