@@ -1,9 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diagnosis Result | CropCare AI</title>
   <meta name="description" content="Your CropCare AI crop disease prediction, severity estimate and next steps.">
-  <meta name="theme-color" content="#1B4332">
+  <meta name="theme-color" content="#123D2B">
 
   <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
@@ -71,10 +73,10 @@
 
       <main id="result-main" class="dash-content">
 
-        <!-- Demo label: always visible on this page until the backend is connected -->
+        <!-- Demo label: shown only when the backend result is a demo (set in result.js) -->
         <div class="demo-banner" role="note">
           <i class="fa-solid fa-flask" aria-hidden="true"></i>
-          <span><strong>Demo result.</strong> This is sample data to show the layout. It is not a real diagnosis.</span>
+          <span><strong>Demo result.</strong> AI model is not connected yet. This is sample output, not a real diagnosis.</span>
         </div>
 
         <header class="result-header">
@@ -97,7 +99,7 @@
           <section class="result-card image-card" aria-labelledby="imageTitle">
             <h2 id="imageTitle" class="card-title">Uploaded leaf</h2>
             <div class="image-frame">
-              <img id="leafImage" src="assets/images/cropcare-logo.png" alt="Uploaded leaf photo (demo placeholder)">
+              <img id="leafImage" src="assets/images/cropcare-logo.png" alt="Uploaded leaf photo">
             </div>
             <p class="image-caption">
               Crop: <strong id="cropName">Wheat</strong>
@@ -144,9 +146,18 @@
                 <dt>Severity category</dt>
                 <dd>
                   <span class="severity-pill" id="severityPill">--</span>
+                  <div class="severity-banner" id="severityBanner" hidden>
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <span id="severityBannerText"></span>
+                  </div>
                 </dd>
               </div>
             </dl>
+
+            <div class="confidence-note" id="confidenceNote" hidden>
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <span id="confidenceNoteText"></span>
+            </div>
 
             <p class="note-text">
               <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
@@ -158,6 +169,12 @@
                 <i class="fa-solid fa-book-medical" aria-hidden="true"></i>
                 Get AI Advisory
               </a>
+
+              <button type="button" class="btn btn-outline btn-block audio-btn-disabled" id="listenBtn" disabled>
+                <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                Listen in Urdu (coming soon)
+              </button>
+
               <a href="diagnosis.html" class="btn btn-outline btn-block">
                 <i class="fa-solid fa-rotate" aria-hidden="true"></i>
                 Check Another Leaf
