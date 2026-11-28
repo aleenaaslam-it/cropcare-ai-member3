@@ -1,0 +1,188 @@
+/* =========================================================
+   CropCare AI – Login page layout (split design)
+   Mobile first: brand panel on top, form below.
+   Uses variables from style.css and classes from auth.css.
+   ========================================================= */
+
+.login-page {
+  background: var(--cream-50);
+}
+
+.login-split {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ---------- Brand panel (left on laptop, top on phone) ---------- */
+.login-brand-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--green-900) 0%, var(--green-500) 100%);
+  color: var(--white);
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+}
+
+.login-brand-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.login-brand-logo {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-bottom: var(--space-3);
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.login-brand-logo img {
+  height: 44px;
+  width: auto;
+}
+
+.login-brand-title {
+  color: var(--white);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.login-brand-text {
+  opacity: 0.92;
+  margin-bottom: var(--space-3);
+}
+
+.login-brand-points {
+  display: grid;
+  gap: 10px;
+  max-width: 320px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.login-brand-points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.login-brand-points i {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.75rem;
+}
+
+/* Large faint icon in the corner, as a decorative accent */
+.login-brand-watermark {
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  font-size: 200px;
+  color: var(--white);
+  opacity: 0.08;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+
+/* ---------- Form panel ---------- */
+.login-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-2) var(--space-5);
+}
+
+.login-form-wrap {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-card {
+  max-width: none;
+  margin-top: var(--space-2);
+  box-shadow: var(--shadow-md);
+}
+
+.login-card-header {
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.login-card-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-size: 1.4rem;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  color: var(--green-900);
+  margin-bottom: 6px;
+}
+
+
+/* ---------- Inputs with an icon inside ---------- */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap .form-input {
+  padding-left: 44px;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+
+/* ---------- Laptop and up: split screen ---------- */
+@media (min-width: 900px) {
+  .login-split {
+    flex-direction: row;
+  }
+
+  .login-brand-panel {
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+    min-height: 100vh;
+  }
+
+  .login-form-panel {
+    flex: 1 1 50%;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .login-brand-watermark {
+    font-size: 280px;
+  }
+}

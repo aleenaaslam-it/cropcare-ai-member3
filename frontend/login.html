@@ -1,100 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | CropCare AI</title>
   <meta name="description" content="Log in to your CropCare AI account to start crop disease diagnosis.">
-  <meta name="theme-color" content="#1B4332">
+  <meta name="theme-color" content="#123D2B">
 
   <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/login.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body class="auth-page">
+<body class="login-page">
 
   <a href="#login-main" class="skip-link">Skip to login form</a>
 
-  <main class="auth-main" id="login-main">
-    <section class="auth-card" aria-labelledby="login-title">
+  <div class="login-split">
 
-      <a href="index.html" class="back-home">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
-      </a>
+    <!-- ============ LEFT: BRAND PANEL ============ -->
+    <aside class="login-brand-panel" aria-hidden="true">
+      <div class="login-brand-inner">
+        <span class="login-brand-logo">
+          <img src="assets/images/cropcare-logo.png" alt="" width="160" height="48">
+        </span>
+        <h2 class="login-brand-title">Welcome Back!</h2>
+        <p class="login-brand-text">Sign in to continue your crop health diagnosis.</p>
+        <ul class="login-brand-points">
+          <li><i class="fa-solid fa-check"></i> Wheat and sugarcane disease detection</li>
+          <li><i class="fa-solid fa-check"></i> Severity estimate and advisory</li>
+          <li><i class="fa-solid fa-check"></i> Diagnosis history in one place</li>
+        </ul>
+      </div>
+      <i class="fa-solid fa-seedling login-brand-watermark"></i>
+    </aside>
 
-      <header class="auth-header">
-        <a href="index.html" class="auth-logo" aria-label="CropCare AI home">
-          <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo">
+    <!-- ============ RIGHT: LOGIN FORM ============ -->
+    <main class="login-form-panel" id="login-main">
+      <div class="login-form-wrap">
+
+        <a href="index.html" class="back-home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Home
         </a>
-        <h1 id="login-title" class="auth-title">Welcome back</h1>
-        <p class="auth-subtitle">Log in to continue your crop health diagnosis.</p>
-      </header>
 
-      <!-- Form-level message (error or success) -->
-      <div id="formMessage" class="form-message" role="alert" aria-live="assertive"></div>
+        <section class="auth-card login-card" aria-labelledby="login-title">
 
-      <form id="loginForm" novalidate>
+          <header class="login-card-header">
+            <span class="login-card-icon" aria-hidden="true">
+              <i class="fa-solid fa-seedling"></i>
+            </span>
+            <h1 id="login-title" class="login-title">Login to your account</h1>
+            <p class="auth-subtitle">Enter your email and password to continue.</p>
+          </header>
 
-        <!-- Email -->
-        <div class="form-group">
-          <label for="email" class="form-label">Email address</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            class="form-input"
-            placeholder="you@example.com"
-            autocomplete="email"
-            required
-            aria-describedby="emailError"
-          >
-          <span id="emailError" class="field-error" aria-live="polite"></span>
-        </div>
+          <!-- Form-level message (error or success) -->
+          <div id="formMessage" class="form-message" role="alert" aria-live="assertive"></div>
 
-        <!-- Password -->
-        <div class="form-group">
-          <label for="password" class="form-label">Password</label>
-          <div class="password-wrapper">
-            <input
-              type="password"
-              id="password"
-              name="password"
-              class="form-input"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              required
-              aria-describedby="passwordError"
-            >
-            <button type="button" class="toggle-password" id="togglePassword"
-                    aria-label="Show password" aria-pressed="false" aria-controls="password">
-              <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          <form id="loginForm" novalidate>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email" class="form-label">Email address</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-envelope input-icon" aria-hidden="true"></i>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="Enter email"
+                  autocomplete="email"
+                  required
+                  aria-describedby="emailError"
+                >
+              </div>
+              <span id="emailError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <div class="password-wrapper input-wrap">
+                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-input"
+                  placeholder="Enter password"
+                  autocomplete="current-password"
+                  required
+                  aria-describedby="passwordError"
+                >
+                <button type="button" class="toggle-password" id="togglePassword"
+                        aria-label="Show password" aria-pressed="false" aria-controls="password">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="passwordError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Remember me -->
+            <div class="form-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember" name="remember">
+                <span>Remember me</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large btn-block" id="loginBtn">
+              <span class="btn-text">Log In</span>
             </button>
-          </div>
-          <span id="passwordError" class="field-error" aria-live="polite"></span>
-        </div>
 
-        <!-- Remember me and forgot password -->
-        <div class="form-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="remember" name="remember">
-            <span>Remember me</span>
-          </label>
-          <a href="#" class="text-link" id="forgotLink">Forgot password?</a>
-        </div>
+          </form>
 
-        <button type="submit" class="btn btn-primary btn-large btn-block" id="loginBtn">
-          <span class="btn-text">Log In</span>
-        </button>
+          <p class="auth-footer-text">
+            Don't have an account?
+            <a href="register.html" class="text-link">Sign up</a>
+          </p>
 
-      </form>
+        </section>
 
-      <p class="auth-footer-text">
-        Don't have an account?
-        <a href="register.html" class="text-link">Create one</a>
-      </p>
+      </div>
+    </main>
 
-    </section>
-  </main>
+  </div>
 
   <script src="js/auth.js" defer></script>
 </body>

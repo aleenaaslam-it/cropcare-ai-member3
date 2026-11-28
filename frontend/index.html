@@ -4,27 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Basic SEO and sharing info -->
   <title>CropCare AI | Wheat & Sugarcane Disease Detection</title>
   <meta name="description" content="CropCare AI is an AI-powered crop health assistant for wheat and sugarcane farmers in Bhakkar. Detect disease, estimate severity and get Urdu advisory.">
   <meta name="author" content="CropCare AI – Thal University Bhakkar">
-  <meta name="theme-color" content="#1B4332">
+  <meta name="theme-color" content="#123D2B">
 
-  <!-- Browser tab icon -->
   <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
-
-  <!-- Our styles -->
   <link rel="stylesheet" href="css/style.css">
-
-  <!-- Font Awesome icons (free CDN) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LLQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
 
-  <!-- Keyboard users can skip straight to the content -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- ================= NAVBAR ================= -->
@@ -47,6 +39,7 @@
         <li><a href="#features" class="nav-link">Features</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li class="nav-cta"><a href="login.html" class="btn btn-outline">Login</a></li>
+        <li class="nav-cta"><a href="register.html" class="btn btn-primary">Get Started</a></li>
       </ul>
 
     </nav>
@@ -55,24 +48,38 @@
   <main id="main-content">
 
     <!-- ================= HERO ================= -->
-    <section id="home" class="hero" aria-labelledby="hero-title">
-      <div class="container hero-content">
-        <span class="badge">Academic Prototype · Thal University Bhakkar</span>
+    <section id="home" class="hero-split" aria-labelledby="hero-title">
+      <div class="container hero-split-grid">
 
-        <h1 id="hero-title">Detect crop disease early.<br>Act with confidence.</h1>
-
-        <p class="hero-text">
-          CropCare AI helps farmers identify wheat and sugarcane leaf diseases from a photo,
-          estimate how severe the infection is, and receive guidance in Urdu.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="diagnosis.html" class="btn btn-primary btn-large">
-            <i class="fa-solid fa-camera" aria-hidden="true"></i>
-            Start Diagnosis
-          </a>
-          <a href="#how-it-works" class="btn btn-light btn-large">How It Works</a>
+        <div class="hero-text">
+          <span class="badge-dark">Academic Prototype · Thal University Bhakkar</span>
+          <h1 id="hero-title">Healthy Crops,<br>Better Tomorrow</h1>
+          <p class="hero-lead">
+            AI-powered solution for crop disease detection and smart advisory,
+            built for wheat and sugarcane farmers in Bhakkar.
+          </p>
+          <div class="hero-buttons">
+            <a href="diagnosis.html" class="btn btn-primary btn-large">
+              <i class="fa-solid fa-camera" aria-hidden="true"></i> Start Diagnosis
+            </a>
+            <a href="#how-it-works" class="btn btn-outline btn-large">How It Works</a>
+          </div>
         </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-art">
+            <div class="hero-art-circle">
+              <i class="fa-solid fa-wheat-awn"></i>
+            </div>
+            <div class="hero-chip chip-1">
+              <i class="fa-solid fa-check" aria-hidden="true"></i> Early detection
+            </div>
+            <div class="hero-chip chip-2">
+              <i class="fa-solid fa-volume-high" aria-hidden="true"></i> Urdu advisory
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -81,7 +88,7 @@
       <div class="container">
         <header class="section-header">
           <h2 id="crops-title" class="section-title">Crops We Support</h2>
-          <p class="section-subtitle">Focused on major crops of the Bhakkar region.</p>
+          <p class="section-subtitle">Focused on the major crops of the Bhakkar region.</p>
         </header>
 
         <div class="grid grid-2">
@@ -116,29 +123,32 @@
       <div class="container">
         <header class="section-header">
           <h2 id="how-title" class="section-title">How It Works</h2>
-          <p class="section-subtitle">Four simple steps from a leaf photo to practical advice.</p>
+          <p class="section-subtitle">From a leaf photo to practical advice in four steps.</p>
         </header>
 
-        <ol class="grid grid-4 steps-list">
-          <li class="card step-card">
-            <span class="step-number" aria-hidden="true">1</span>
-            <h3>Select Crop</h3>
-            <p>Choose wheat or sugarcane.</p>
-          </li>
-          <li class="card step-card">
-            <span class="step-number" aria-hidden="true">2</span>
+        <ol class="flow-row">
+          <li class="flow-step">
+            <span class="flow-icon" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
             <h3>Upload Leaf Photo</h3>
-            <p>Take or upload a clear photo of the affected leaf.</p>
+            <p>Choose wheat or sugarcane and add a clear leaf image.</p>
           </li>
-          <li class="card step-card">
-            <span class="step-number" aria-hidden="true">3</span>
+          <li class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
+          <li class="flow-step">
+            <span class="flow-icon" aria-hidden="true"><i class="fa-solid fa-microscope"></i></span>
             <h3>AI Analysis</h3>
-            <p>The model predicts the disease and estimates the affected leaf area.</p>
+            <p>The model predicts the disease and estimates the affected area.</p>
           </li>
-          <li class="card step-card">
-            <span class="step-number" aria-hidden="true">4</span>
+          <li class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
+          <li class="flow-step">
+            <span class="flow-icon" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
             <h3>Get Advice</h3>
-            <p>Read or listen to treatment and prevention guidance in Urdu.</p>
+            <p>Read treatment and prevention guidance, or listen in Urdu.</p>
+          </li>
+          <li class="flow-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></li>
+          <li class="flow-step">
+            <span class="flow-icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
+            <h3>Healthy Crops</h3>
+            <p>Act early to protect yield and reduce crop loss.</p>
           </li>
         </ol>
       </div>
