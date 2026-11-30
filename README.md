@@ -153,9 +153,9 @@ For testing only:
 
 | Member | Role |
 |---|---|
-| Aleena Aslam | Team Leader, Frontend, Backend API and Integration |
-| Jawaria | Backend and Database |
-| Manahil | AI: Dataset, Model, Severity Estimation |
+| Aleena Aslam | Team Leader, Frontend, Backend API and Integration, + UI + Urdu Voice |
+| Jawaria | Dataset + Disease Classifier |
+| Manahil | AI: Severity + RAG Advisory |
 
 **Supervisor:** Tariq Mahmood Danish
 
