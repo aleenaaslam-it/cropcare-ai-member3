@@ -41,6 +41,7 @@ An AI-powered crop health assistant for wheat and sugarcane farmers in Bhakkar, 
 - Advisory page with treatment guidance and print / save as PDF
 - Login with backend authentication (demo account)
 - Responsive design for mobile, tablet and laptop
+- Urdu voice advisory (gTTS)
 
 ## Tech Stack
 
@@ -157,7 +158,7 @@ For testing only:
 - OpenCV based severity estimation
 - Knowledge base and RAG advisory
 - MySQL database for users and reports
-- Urdu text-to-speech advisory
+
 
 ## Team
 
