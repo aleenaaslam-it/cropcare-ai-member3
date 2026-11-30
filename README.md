@@ -136,11 +136,21 @@ For testing only:
 - Password: `Test1234`
 
 ## Current Status
+## Current Status
 
 **Completed**
 - Frontend pages and responsive design
 - Backend health check, login and diagnosis endpoints
 - Frontend and backend connection for login, diagnosis, result and advisory
+- Urdu text-to-speech advisory (gTTS)
+
+**In progress / Planned**
+- Trained CNN disease classification model (Jawaria)
+- OpenCV based severity estimation and RAG advisory (Manahil)
+- MySQL database for users and reports
+- Real login, history and admin data
+
+> Note: Disease, severity and advice results are currently demo (stub) values until the AI modules are integrated.
 
 **In progress / Planned**
 - Trained CNN disease classification model
