@@ -1,23 +1,20 @@
 /* =========================================================
    CropCare AI – diagnosis.js
    1. Read ?crop= from the URL (from dashboard links)
-   2. Choose a file (button or drag and drop)
+   2. Choose a file (button, drag and drop, or camera)
    3. Validate type and size
    4. Show preview; change or remove the image
-   5. Open the camera and take a photo
-   6. Enable the Analyze button only when crop and image are ready
-   7. Send the photo to the backend and open the result page
+   5. Enable the Analyze button when crop and image are ready
+   6. Send the photo to the backend and open the result page
    ========================================================= */
 
 (function () {
   'use strict';
 
-  // ---------- Settings ----------
   const API_BASE_URL = 'http://127.0.0.1:8000';
   const MAX_FILE_SIZE_MB = 5;
   const ALLOWED_TYPES = ['image/jpeg', 'image/png'];
 
-  // ---------- Element references ----------
   const cropRadios     = document.querySelectorAll('input[name="crop"]');
   const cropError      = document.getElementById('cropError');
 
@@ -39,15 +36,9 @@
   const analyzeBtn     = document.getElementById('analyzeBtn');
   const diagMessage    = document.getElementById('diagMessage');
 
-  // Holds the chosen image (File or Blob). null means no image yet.
   let selectedImage = null;
-  // Holds the live camera stream so we can stop it later
   let cameraStream = null;
-  // Holds the object URL for the preview so we can free memory
   let previewUrl = null;
-
-
-  // ---------- Helpers ----------
 
   function showError(element, message) {
     element.textContent = message;
@@ -74,21 +65,17 @@
     return checked ? checked.value : null;
   }
 
-  // Turn on the Analyze button only when both crop and image are ready
   function updateAnalyzeButton() {
     analyzeBtn.disabled = !(getSelectedCrop() && selectedImage);
   }
 
-
-  // ---------- 1. Read crop from URL (?crop=wheat) ----------
+  // ---------- 1. Crop from the URL (?crop=wheat) ----------
   const params = new URLSearchParams(window.location.search);
   const cropFromUrl = params.get('crop');
-
   if (cropFromUrl === 'wheat' || cropFromUrl === 'sugarcane') {
     const match = document.querySelector('input[name="crop"][value="' + cropFromUrl + '"]');
     if (match) match.checked = true;
   }
-
 
   // ---------- 2. Crop selection ----------
   cropRadios.forEach(function (radio) {
@@ -99,29 +86,23 @@
     });
   });
 
-
   // ---------- 3. Validate a file ----------
   function validateFile(file) {
     if (!ALLOWED_TYPES.includes(file.type)) {
       return 'Only JPG or PNG images are allowed.';
     }
-    const maxBytes = MAX_FILE_SIZE_MB * 1024 * 1024;
-    if (file.size > maxBytes) {
+    if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
       return 'This image is larger than ' + MAX_FILE_SIZE_MB + ' MB. Please choose a smaller photo.';
     }
-    return null;   // null means "no problem"
+    return null;
   }
 
-
-  // ---------- 4. Show preview ----------
+  // ---------- 4. Preview ----------
   function setImage(file) {
-    // Free the previous preview URL, if any
     if (previewUrl) URL.revokeObjectURL(previewUrl);
-
     selectedImage = file;
     previewUrl = URL.createObjectURL(file);
     previewImage.src = previewUrl;
-
     uploadZone.hidden = true;
     previewBox.hidden = false;
     clearError(fileError);
@@ -134,19 +115,17 @@
     previewUrl = null;
     selectedImage = null;
     previewImage.removeAttribute('src');
-
     previewBox.hidden = true;
     uploadZone.hidden = false;
-    fileInput.value = '';          // lets the same file be chosen again
+    fileInput.value = '';
     clearError(fileError);
     updateAnalyzeButton();
   }
 
-  // ---------- 5. File input (Choose Image button) ----------
+  // ---------- 5. File input ----------
   fileInput.addEventListener('change', function () {
     const file = fileInput.files[0];
     if (!file) return;
-
     const problem = validateFile(file);
     if (problem) {
       showError(fileError, problem);
@@ -162,8 +141,7 @@
 
   removeBtn.addEventListener('click', removeImage);
 
-
-  // ---------- 6. Drag and drop (laptops) ----------
+  // ---------- 6. Drag and drop ----------
   ['dragenter', 'dragover'].forEach(function (name) {
     uploadZone.addEventListener(name, function (event) {
       event.preventDefault();
@@ -181,7 +159,6 @@
   uploadZone.addEventListener('drop', function (event) {
     const file = event.dataTransfer.files[0];
     if (!file) return;
-
     const problem = validateFile(file);
     if (problem) {
       showError(fileError, problem);
@@ -190,19 +167,16 @@
     setImage(file);
   });
 
-
   // ---------- 7. Camera ----------
   async function openCamera() {
     clearError(fileError);
-
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       showError(fileError, 'Your browser does not support camera access. Please choose an image instead.');
       return;
     }
-
     try {
       cameraStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'environment' }   // back camera on phones
+        video: { facingMode: 'environment' }
       });
       cameraVideo.srcObject = cameraStream;
       cameraBox.hidden = false;
@@ -223,18 +197,16 @@
   }
 
   function capturePhoto() {
-    const width  = cameraVideo.videoWidth;
+    const width = cameraVideo.videoWidth;
     const height = cameraVideo.videoHeight;
     if (!width || !height) {
       showError(fileError, 'Camera is not ready yet. Please wait a moment and try again.');
       return;
     }
-
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
     canvas.getContext('2d').drawImage(cameraVideo, 0, 0, width, height);
-
     canvas.toBlob(function (blob) {
       if (!blob) {
         showError(fileError, 'Photo could not be captured. Please try again.');
@@ -250,8 +222,7 @@
   captureBtn.addEventListener('click', capturePhoto);
   closeCameraBtn.addEventListener('click', closeCamera);
 
-  // ---------- Small copy of the photo (for the result page) ----------
-  // Resizes the photo so it fits in sessionStorage (about 5 MB limit).
+  // ---------- 8. Small copy of the photo (for the result page) ----------
   function makeSmallImageDataUrl(file) {
     return new Promise(function (resolve) {
       const img = new Image();
@@ -272,12 +243,12 @@
       img.src = url;
     });
   }
-  // ---------- 8. Analyze: send the photo to the backend ----------
+
+  // ---------- 9. Analyze: send the photo to the backend ----------
   analyzeBtn.addEventListener('click', async function () {
     clearMessage();
 
     const crop = getSelectedCrop();
-
     if (!crop) {
       showError(cropError, 'Please select a crop first.');
       document.querySelector('input[name="crop"]').focus();
@@ -288,14 +259,12 @@
       return;
     }
 
-    // Loading state
     const btnText = analyzeBtn.querySelector('.btn-text');
     analyzeBtn.classList.add('is-loading');
     analyzeBtn.disabled = true;
     btnText.textContent = 'Analyzing...';
 
     try {
-      // Same fields the backend expects: "crop" and "image"
       const formData = new FormData();
       formData.append('crop', crop);
       formData.append('image', selectedImage, selectedImage.name || 'leaf-photo.jpg');
@@ -311,14 +280,9 @@
       }
 
       const result = await response.json();
-
-      // Save the result so the result page can show it
-       result.imageData = await makeSmallImageDataUrl(selectedImage);
-       result.imageData = await makeSmallImageDataUrl(selectedImage);
       result.imageData = await makeSmallImageDataUrl(selectedImage);
       sessionStorage.setItem('cropcareResult', JSON.stringify(result));
 
-      // Go to the result page
       window.location.href = 'result.html';
 
     } catch (error) {
@@ -329,7 +293,6 @@
       btnText.textContent = 'Analyze Image';
     }
   });
-
 
   // ---------- Start ----------
   updateAnalyzeButton();

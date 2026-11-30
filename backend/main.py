@@ -4,6 +4,7 @@ import uuid
 
 from fastapi import FastAPI, HTTPException, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, EmailStr
 
 from services.ai_stub import classify, estimate_severity, get_advice, text_to_urdu_audio
@@ -47,6 +48,7 @@ DEMO_USER = {
 }
 
 UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "uploads")
+AUDIO_DIR = os.path.join(UPLOAD_DIR, "audio")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 ALLOWED_CROPS = {"wheat", "sugarcane"}
@@ -79,7 +81,7 @@ def login(data: LoginRequest):
 
 @app.post("/api/diagnose")
 async def diagnose(crop: str = Form(...), image: UploadFile = File(...)):
-    """Receive a leaf photo and return the (demo) diagnosis."""
+    """Receive a leaf photo, run the (stub) AI and return the diagnosis with Urdu audio."""
     crop = crop.lower()
     if crop not in ALLOWED_CROPS:
         raise HTTPException(status_code=400, detail="Crop sirf wheat ya sugarcane ho sakti hai.")
@@ -108,5 +110,15 @@ async def diagnose(crop: str = Form(...), image: UploadFile = File(...)):
         "severity": level,
         "low_confidence": confidence < 0.70,
         "advice": advice,
-        "audio_file": audio,
+        "audio_file": f"/api/audio/{audio}" if audio else "",
     }
+
+
+@app.get("/api/audio/{filename}")
+def get_audio(filename: str):
+    """Send the Urdu MP3 file created by diagnose."""
+    safe_name = os.path.basename(filename)
+    path = os.path.join(AUDIO_DIR, safe_name)
+    if not os.path.isfile(path):
+        raise HTTPException(status_code=404, detail="Audio file nahi mili.")
+    return FileResponse(path, media_type="audio/mpeg")

@@ -1,9 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Diagnosis | CropCare AI</title>
   <meta name="description" content="Upload a leaf photo to start a CropCare AI crop disease check.">
-  <meta name="theme-color" content="#1B4332">
+  <meta name="theme-color" content="#123D2B">
 
   <link rel="icon" href="assets/images/cropcare-logo.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
@@ -18,7 +20,7 @@
 
   <div class="dash-layout">
 
-    <!-- ================= SIDEBAR (same as dashboard) ================= -->
+    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
       <a href="index.html" class="sidebar-brand" aria-label="CropCare AI home">
         <img src="assets/images/cropcare-logo.png" alt="CropCare AI logo" class="sidebar-logo">
@@ -70,21 +72,17 @@
 
       <main id="diag-main" class="dash-content">
 
-        <!-- Page heading -->
         <header class="diag-header">
           <h1>Check your crop leaf</h1>
           <p>Select your crop, then upload a clear photo of one affected leaf.</p>
         </header>
 
-        <!-- Form-level message (errors) -->
         <div id="diagMessage" class="form-message" role="alert" aria-live="assertive"></div>
 
         <div class="diag-grid">
 
-          <!-- ============ LEFT: FORM ============ -->
           <section class="diag-card" aria-labelledby="step1-title">
 
-            <!-- STEP 1: crop -->
             <h2 id="step1-title" class="diag-step-title">
               <span class="step-badge" aria-hidden="true">1</span> Select crop
             </h2>
@@ -110,12 +108,10 @@
             </fieldset>
             <span id="cropError" class="field-error" aria-live="polite"></span>
 
-            <!-- STEP 2: image -->
             <h2 class="diag-step-title step-spaced">
               <span class="step-badge" aria-hidden="true">2</span> Upload leaf photo
             </h2>
 
-            <!-- Upload area: shown when no image is chosen -->
             <div class="upload-zone" id="uploadZone">
               <i class="fa-solid fa-cloud-arrow-up upload-icon" aria-hidden="true"></i>
               <p class="upload-title">Choose a photo from your device</p>
@@ -134,7 +130,6 @@
                      accept="image/jpeg,image/png" class="sr-only" aria-describedby="fileError">
             </div>
 
-            <!-- Camera box: shown only when camera is open -->
             <div class="camera-box" id="cameraBox" hidden>
               <video id="cameraVideo" autoplay playsinline muted></video>
               <div class="upload-actions">
@@ -147,7 +142,6 @@
 
             <span id="fileError" class="field-error" aria-live="polite"></span>
 
-            <!-- Preview: shown after an image is chosen -->
             <div class="preview-box" id="previewBox" hidden>
               <img id="previewImage" alt="Preview of the selected leaf photo">
               <div class="upload-actions">
@@ -160,7 +154,6 @@
               </div>
             </div>
 
-            <!-- Tips -->
             <div class="tips-box">
               <p class="tips-title"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Tips for a good photo</p>
               <ul>
@@ -170,14 +163,13 @@
               </ul>
             </div>
 
-            <!-- STEP 3: analyze -->
             <button type="button" class="btn btn-primary btn-large btn-block analyze-btn" id="analyzeBtn" disabled>
               <span class="btn-text">Analyze Image</span>
             </button>
 
             <p class="analyze-note">
               <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-              The AI analysis will be connected after the backend is ready. This page only checks and previews your photo.
+              Your photo is sent to the backend. The current result is a demo until the AI model is connected.
             </p>
 
           </section>
